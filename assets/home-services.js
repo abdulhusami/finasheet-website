@@ -1,4 +1,5 @@
 (function(){
+  document.documentElement.classList.add('hs-js');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var WA = 'https://wa.me/971522015270?text=';
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -116,19 +117,21 @@
 
   /* report highlighter */
   var ANS = {
-    profit:'Yes. You made AED 52,400 profit in September, up from AED 47,800 in August.',
+    rev:'Revenue was AED 184,300 in September, against AED 131,900 of expenses.',
+    profit:'You made AED 52,400 profit in September, up from AED 47,800 in August.',
+    cash:'AED 96,750 across your 3 bank accounts at the end of September.',
     owed:'AED 21,600 is overdue from 3 customers. The oldest invoice is 47 days late.',
-    cash:'AED 96,750 in the bank. After AED 38,200 of supplier bills due in October, about AED 58,550 is free.',
+    bills:'AED 38,200 of supplier bills fall due in October. After paying them, about AED 58,550 of your cash is free.',
     vat:'About AED 9,150 for July to September. The return and payment are due on 28 October.'
   };
-  var rqBtns = document.querySelectorAll('#rq button'), lns = document.querySelectorAll('.paper .ln'), ansT = document.getElementById('ans-t'), cyc = null, ki = 0, keys = ['profit','owed','cash','vat'], stopped = false;
+  var rqBtns = document.querySelectorAll('#rq button'), lns = document.querySelectorAll('.paper .ln'), ansT = document.getElementById('ans-t'), cyc = null, ki = 0, keys = ['rev','profit','cash','owed','bills','vat'], stopped = false;
   function pick(k){
     rqBtns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.k === k)); });
     lns.forEach(function(l){ l.classList.toggle('on', l.dataset.k === k); });
     ansT.textContent = ANS[k]; ki = keys.indexOf(k);
   }
   rqBtns.forEach(function(b){ b.addEventListener('click', function(){ stopped = true; if (cyc){ clearInterval(cyc); cyc = null; } pick(b.dataset.k); }); });
-  pick('profit');
+  pick('rev');
   if (!reduce && 'IntersectionObserver' in window){
     new IntersectionObserver(function(es){ es.forEach(function(e){
       if (e.isIntersecting && !cyc && !stopped){ cyc = setInterval(function(){ pick(keys[(ki + 1) % keys.length]); }, 4200); }
@@ -176,4 +179,11 @@
       new IntersectionObserver(function(es, ob){ es.forEach(function(e){ if (e.isIntersecting){ steps.classList.remove('pre'); ob.disconnect(); } }); }, {rootMargin:'0px 0px -20% 0px'}).observe(steps);
     }
   }
+
+  /* scroll reveal for content sections */
+  var rv = document.querySelectorAll('[data-hs-reveal]');
+  if (!reduce && 'IntersectionObserver' in window){
+    var rio = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); rio.unobserve(e.target); } }); }, {threshold:.15, rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(el){ rio.observe(el); });
+  } else rv.forEach(function(el){ el.classList.add('in'); });
 })();
