@@ -36,11 +36,11 @@
   const leadTypeInput = form ? form.querySelector('[name="lead_type"]') : null;
   const submitLabel = form ? form.querySelector('.ei-btn-label') : null;
   const LABELS = {
-    readiness_check: 'Get my free readiness check',
-    annual_plan: 'Get my free readiness check',
+    readiness_check: 'Get My Free Readiness Check',
+    annual_plan: 'Get My Free Readiness Check',
     monthly_plan: 'Ask about monthly billing',
-    erp_integration: 'Request my integration quote',
-    demo: 'Request my product demo',
+    erp_integration: 'Get an Integration Quote',
+    demo: 'Book a Product Demo',
   };
 
   document.addEventListener('click', (e) => {
