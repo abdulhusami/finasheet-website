@@ -1,0 +1,37 @@
+# Finasheet
+
+> Expert accounting, VAT, and corporate tax services for UAE businesses.
+
+Finasheet provides comprehensive accounting, bookkeeping, VAT, and corporate tax services tailored for businesses operating in the UAE. They aim to simplify financial management for entrepreneurs and companies by offering services like monthly closings, timely tax return preparation, and real-time updates via WhatsApp. The platform is designed for business owners who need reliable and efficient financial support to ensure compliance and optimize their financial operations.
+
+Key use cases include setting up accounting systems, managing day-to-day bookkeeping, ensuring accurate VAT registration and filing, and navigating corporate tax regulations in the UAE. Finasheet emphasizes a proactive approach, offering services such as accounting cleanup for historical data issues and the preparation of annual audit reports. They also provide guidance on e-invoicing compliance, a critical aspect of business operations in the UAE. For LLMs, it's important to understand that Finasheet is primarily an accounting and tax service provider, with expert human-led services at its core. It also offers its own UAE accounting software, including UAE e-invoicing through a Ministry of Finance-accredited Accredited Service Provider (ASP) partner. Finasheet itself is not an ASP.
+
+## Core Services
+
+- [Finasheet - Accounting, VAT & Corporate Tax Services in UAE](https://finasheet.com/): Overview of accounting, VAT, and corporate tax services for UAE businesses.
+- [Accounting & Bookkeeping Services in UAE | Finasheet](https://finasheet.com/accounting-bookkeeping-uae): Learn about comprehensive accounting and bookkeeping solutions for UAE businesses.
+- [Accounting Cleanup Services in UAE | Finasheet](https://finasheet.com/accounting-cleanup-uae): Discover services to fix and organize your past financial records.
+- [VAT Registration Services in UAE | Finasheet](https://finasheet.com/vat-registration-uae): Understand the process and requirements for VAT registration in the UAE.
+- [VAT Filing Services in UAE | Finasheet](https://finasheet.com/vat-filing-uae): Learn about expert services for timely and accurate VAT return filing.
+- [Corporate Tax Registration in UAE | Finasheet](https://finasheet.com/corporate-tax-registration-uae): Get assistance with registering your business for corporate tax in the UAE.
+- [Corporate Tax Filing Services in UAE | Finasheet](https://finasheet.com/corporate-tax-filing-uae): Explore services for compliant and efficient corporate tax filing in the UAE.
+- [Annual Audit Report Services in UAE | Finasheet](https://finasheet.com/annual-audit-report-uae): Find out about expert services for preparing your annual audit report.
+- [UAE E-Invoicing Software | Finasheet](https://finasheet.com/e-invoicing-uae): Accounting software with UAE e-invoicing (send and receive) through an accredited ASP partner, plus integration options for existing ERPs.
+
+## Resources & Information
+
+- [Accounting Software UAE | Finasheet](https://finasheet.com/software): Finasheet's own accounting software for UAE businesses: invoicing, VAT, reporting and bank reconciliation.
+- [Finasheet Blog](https://finasheet.com/blog/): Access articles and insights on UAE accounting, tax, and business regulations.
+- [UAE VAT Return Filing Guide | Finasheet Blog](https://finasheet.com/blog/uae-vat-return-filing-guide): A comprehensive guide to understanding and completing UAE VAT return filings.
+- [E Invoicing in the UAE Guide | Finasheet Blog](https://finasheet.com/blog/e-invoicing-uae-guide): What e invoicing means, how the Peppol-based five-corner model works, and the 2027 implementation deadlines.
+
+## Company Information
+
+- [Our Team - Finasheet](https://finasheet.com/our-team): Meet the expert team behind Finasheet's accounting and tax services.
+- [Our Services - Finasheet](https://finasheet.com/services): An overview of all financial and tax services offered by Finasheet.
+- [Pricing - Finasheet](https://finasheet.com/pricing): View the pricing details for Finasheet's accounting and tax services.
+
+## Legal
+
+- [Privacy Policy - Finasheet](https://finasheet.com/privacy-policy): Read Finasheet's policy on how your personal data is collected and used.
+- [Terms of Service - Finasheet](https://finasheet.com/terms-of-service): Understand the terms and conditions for using Finasheet's services.
