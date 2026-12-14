@@ -132,3 +132,15 @@
 @media (prefers-reduced-motion:reduce){
   .bl-card.bl-anim-in,.bl-empty.show{animation:none!important}
 }
+
+/* Photo/banner thumbnails */
+.bl-feat-art--img{background:#0B1F3A}
+.bl-feat-art--img::before{display:none}
+.bl-feat-art--img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.bl-featured:hover .bl-feat-art--img img{transform:scale(1.04)}
+.bl-card-art--img{padding:0;background:#0B1F3A}
+.bl-card-art--img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.bl-card:hover .bl-card-art--img img{transform:scale(1.06)}
+.bl-feat-art--icon{display:grid;place-items:center}
+.bl-feat-art--icon .bl-card-art{position:absolute;inset:0;height:auto}
+.bl-feat-art--icon .bl-card-art svg{width:120px;height:120px}
