@@ -1,9 +1,42 @@
+---
+---
+{% comment %}
+  BLOG LISTING - fills itself automatically.
+  Every page in /blog/ whose front matter has  page_type: blog-post  appears here,
+  newest first (by post_date). The one with  featured: "yes"  is shown as the big card
+  (if none, the newest article is featured). See _includes/README.md for the fields.
+{% endcomment %}
+{% assign posts = site.pages | where: "page_type", "blog-post" | sort: "post_date" | reverse %}
+{% assign featured = posts | where: "featured", "yes" | first %}
+{% unless featured %}{% assign featured = posts | first %}{% endunless %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-
-
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5G2N637G');</script>
+<!-- End Google Tag Manager -->
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1313660467555616');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1313660467555616&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Finasheet Blog: UAE Accounting, VAT &amp; Corporate Tax Guides</title>
 <meta name="description" content="Practical guides for UAE business owners on VAT returns, corporate tax, e-invoicing and bookkeeping, written by the Finasheet accounting team.">
@@ -19,17 +52,17 @@
 <meta name="twitter:title" content="Finasheet Blog: UAE accounting, VAT & tax, explained simply">
 <meta name="twitter:description" content="Practical guides on VAT, corporate tax, e-invoicing and bookkeeping for UAE businesses.">
 <meta name="twitter:image" content="https://finasheet.com/assets/og-image.png">
-<link rel="icon" type="image/png" sizes="32x32" href="https://finasheet.com/favicon-32x32.png">
-<link rel="apple-touch-icon" href="https://finasheet.com/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     { "@type": "Blog", "name": "Finasheet Blog", "url": "https://finasheet.com/blog/",
       "publisher": { "@type": "Organization", "name": "Finasheet", "url": "https://finasheet.com/" },
-      "blogPost": [
-        { "@type": "BlogPosting", "headline": "How to file your UAE VAT return without last-minute stress",
-          "url": "https://finasheet.com/blog/uae-vat-return-filing-guide", "datePublished": "2026-11-23" }
+      "blogPost": [{% for p in posts %}
+        { "@type": "BlogPosting", "headline": {{ p.title | jsonify }},
+          "url": {{ p.url | replace: ".html", "" | prepend: "https://finasheet.com" | jsonify }}, "datePublished": {{ p.post_date | jsonify }} }{% unless forloop.last %},{% endunless %}{% endfor %}
       ] },
     { "@type": "BreadcrumbList", "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://finasheet.com/" },
@@ -37,922 +70,25 @@
   ]
 }
 </script>
-<style>/* ==========================================================================
-   Finasheet blog article page
-   All classes start with "bl-" so they never clash with other pages.
-   Header/footer styles come from /assets/site-chrome.css.
-   ========================================================================== */
-:root {
-  --bl-blue:#1D4ED8; --bl-blue-dark:#1E3A8A; --bl-sky:#38BDF8;
-  --bl-deep:#0B1F3A; --bl-deep-2:#0F2A4A;
-  --bl-ink:#020617; --bl-text:#0F172A; --bl-body:#475569; --bl-muted:#64748B;
-  --bl-line:#E2E8F0; --bl-line-soft:#EEF2F6;
-  --bl-bg:#FFFFFF; --bl-bg-soft:#F8FAFC; --bl-tint:#EFF6FF; --bl-tint-2:#DBEAFE;
-  --bl-green:#10B981; --bl-green-ink:#047857; --bl-green-bg:#ECFDF5;
-  --bl-amber:#B45309; --bl-amber-bg:#FFFBEB; --bl-amber-line:#F59E0B;
-  --bl-display:"Sora",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --bl-sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --bl-shadow:0 1px 3px rgba(2,6,23,.06),0 1px 2px rgba(2,6,23,.04);
-  --bl-shadow-md:0 8px 24px -8px rgba(2,6,23,.12),0 2px 6px rgba(2,6,23,.04);
-  --bl-shadow-lg:0 24px 56px -20px rgba(29,78,216,.25),0 8px 24px -12px rgba(2,6,23,.08);
-  --bl-ease:cubic-bezier(.22,1,.36,1);
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-body.bl-page{margin:0;font:400 16px/1.6 var(--bl-sans);color:var(--bl-body);background:var(--bl-bg-soft);-webkit-font-smoothing:antialiased}
-.bl-page img{max-width:100%;display:block}
-.bl-page a{color:var(--bl-blue)}
-.bl-wrap{max-width:1280px;margin:0 auto;padding:0 24px}
-
-/* Reading progress bar (under the sticky header) */
-.bl-progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:1100;transform-origin:0 50%;transform:scaleX(0);
-  background:linear-gradient(90deg,var(--bl-blue),var(--bl-sky));pointer-events:none}
-
-/* ---------- Hero ---------- */
-.bl-hero{position:relative;overflow:hidden;padding:28px 0 0;
-  background:radial-gradient(1200px 500px at 85% -10%,rgba(56,189,248,.16),transparent 60%),
-             radial-gradient(900px 420px at 0% 0%,rgba(29,78,216,.08),transparent 60%),
-             linear-gradient(180deg,#fff 0%,var(--bl-bg-soft) 100%)}
-.bl-hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-  background-image:linear-gradient(rgba(29,78,216,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(29,78,216,.05) 1px,transparent 1px);
-  background-size:44px 44px;mask-image:linear-gradient(180deg,#000 0%,transparent 75%);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 75%)}
-.bl-crumbs{position:relative;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--bl-muted);margin:0 0 36px;padding:0;list-style:none}
-.bl-crumbs a{color:var(--bl-muted);text-decoration:none}
-.bl-crumbs a:hover{color:var(--bl-blue)}
-.bl-crumbs li+li::before{content:"/";margin-right:8px;color:#CBD5E1}
-.bl-crumbs [aria-current]{color:var(--bl-text);font-weight:500}
-
-.bl-head{position:relative;max-width:860px;margin:0 auto;text-align:center}
-.bl-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--bl-tint);color:var(--bl-blue);
-  font:600 12px/1 var(--bl-sans);letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(29,78,216,.12);text-decoration:none}
-.bl-pill::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
-.bl-head h1{font:700 clamp(32px,4.4vw,52px)/1.1 var(--bl-display);letter-spacing:-.025em;color:var(--bl-ink);margin:18px 0 18px}
-.bl-grad{background:linear-gradient(120deg,var(--bl-blue) 0%,#0EA5E9 55%,var(--bl-blue) 100%);background-size:200% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;animation:bl-shine 6s ease-in-out infinite}
-@keyframes bl-shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.bl-sub{font-size:18px;line-height:1.65;max-width:720px;margin:0 auto}
-.bl-meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 22px;margin:28px 0 0;font-size:14px;color:var(--bl-muted)}
-.bl-author{display:flex;align-items:center;gap:10px;text-align:left}
-.bl-avatar{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--bl-blue),var(--bl-blue-dark));color:#fff;font:700 15px/1 var(--bl-display);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--bl-line)}
-.bl-author strong{display:block;color:var(--bl-text);font-weight:600}
-.bl-meta-item{display:inline-flex;align-items:center;gap:6px}
-.bl-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--bl-green-bg);color:var(--bl-green-ink);font-weight:600;font-size:12.5px}
-
-/* ---------- Cover illustration ---------- */
-.bl-cover{position:relative;max-width:1120px;margin:44px auto 0;border-radius:28px;overflow:hidden;
-  background:linear-gradient(135deg,#F0F7FF 0%,#E0EDFF 55%,#F5FAFF 100%);border:1px solid #D6E4FB;box-shadow:var(--bl-shadow-lg)}
-.bl-cover-inner{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center;padding:52px 56px 72px;min-height:420px}
-.bl-cover h2{font:600 22px/1.2 var(--bl-display);color:var(--bl-blue-dark);margin:0 0 4px}
-.bl-cover h2 b{display:block;font-size:40px;font-weight:700;letter-spacing:-.02em;color:var(--bl-deep)}
-.bl-cover-left{display:grid;gap:22px;align-content:start}
-.bl-form{background:#fff;border:1px solid var(--bl-line);border-radius:18px;box-shadow:var(--bl-shadow-md);padding:18px 20px;max-width:360px}
-.bl-form-top{display:flex;justify-content:space-between;align-items:center;font:600 13px/1 var(--bl-sans);color:var(--bl-text);padding-bottom:12px;border-bottom:1px solid var(--bl-line-soft)}
-.bl-form-top span{font-size:11px;font-weight:600;color:var(--bl-green-ink);background:var(--bl-green-bg);padding:4px 8px;border-radius:999px}
-.bl-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 0}
-.bl-form-grid small{display:block;font-size:11px;color:var(--bl-muted)}
-.bl-form-grid b{font:700 15px/1.3 var(--bl-display);color:var(--bl-text)}
-.bl-form-net{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0 8px;border-top:1px dashed var(--bl-line)}
-.bl-form-net small{font-size:12px;color:var(--bl-muted)}
-.bl-form-net b{font:700 20px/1 var(--bl-display);color:var(--bl-blue)}
-.bl-bar{height:6px;border-radius:99px;background:var(--bl-line-soft);overflow:hidden;margin:6px 0 14px}
-.bl-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--bl-blue),var(--bl-sky));transition:width 1.6s var(--bl-ease) .4s}
-.bl-cover.is-in .bl-bar i{width:100%}
-.bl-submit{display:flex;align-items:center;justify-content:center;gap:8px;height:38px;border-radius:10px;background:var(--bl-deep);color:#fff;font:600 12.5px/1 var(--bl-sans);letter-spacing:.04em}
-
-.bl-cover-right{position:relative;height:330px}
-.bl-float{position:absolute;background:#fff;border:1px solid var(--bl-line);border-radius:16px;box-shadow:var(--bl-shadow-md)}
-.bl-doc{width:120px;padding:14px;animation:bl-bob 6s ease-in-out infinite}
-.bl-doc i{display:block;height:6px;border-radius:4px;background:var(--bl-line);margin:7px 0}
-.bl-doc i:first-child{width:55%;background:var(--bl-tint-2);height:8px}
-.bl-doc i:nth-child(3){width:80%} .bl-doc i:nth-child(4){width:65%}
-.bl-doc--a{left:4%;top:8%;transform:rotate(-6deg)}
-.bl-doc--b{left:40%;top:0;animation-delay:-2s}
-.bl-doc--c{right:2%;top:14%;transform:rotate(5deg);animation-delay:-4s}
-@keyframes bl-bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
-.bl-chart{left:6%;bottom:8%;width:230px;padding:16px;animation:bl-bob 7s ease-in-out infinite -1s}
-.bl-chart small{font-size:11px;color:var(--bl-muted);font-weight:600}
-.bl-chart svg{display:block;width:100%;height:80px;margin-top:6px}
-.bl-chart path.l{stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 2s var(--bl-ease) .6s}
-.bl-cover.is-in .bl-chart path.l{stroke-dashoffset:0}
-.bl-checks{right:0;bottom:4%;width:220px;padding:14px 16px;display:grid;gap:9px;animation:bl-bob 8s ease-in-out infinite -3s}
-.bl-checks div{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--bl-text);font-weight:500;opacity:0;transform:translateX(8px);transition:opacity .4s ease,transform .4s var(--bl-ease)}
-.bl-checks div::before{content:"";width:16px;height:16px;flex:none;border-radius:5px;background:var(--bl-green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/11px no-repeat}
-.bl-cover.is-in .bl-checks div{opacity:1;transform:none}
-.bl-cover.is-in .bl-checks div:nth-child(2){transition-delay:.25s}
-.bl-cover.is-in .bl-checks div:nth-child(3){transition-delay:.5s}
-.bl-cover.is-in .bl-checks div:nth-child(4){transition-delay:.75s}
-.bl-cover.is-in .bl-checks div:nth-child(5){transition-delay:1s}
-.bl-calc{position:absolute;z-index:2;left:calc(50% - 42px);top:4%;width:84px;height:84px;display:grid;place-items:center;border-radius:22px;
-  background:linear-gradient(135deg,var(--bl-blue),var(--bl-blue-dark));box-shadow:0 18px 40px -12px rgba(29,78,216,.6);color:#fff;animation:bl-pulse 3.2s ease-in-out infinite}
-@keyframes bl-pulse{0%,100%{box-shadow:0 18px 40px -12px rgba(29,78,216,.6),0 0 0 0 rgba(56,189,248,.35)}50%{box-shadow:0 18px 40px -12px rgba(29,78,216,.6),0 0 0 14px rgba(56,189,248,0)}}
-.bl-cover-foot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:12px;padding:14px 24px;
-  font-size:12.5px;color:var(--bl-muted);background:rgba(255,255,255,.7);border-top:1px solid #D6E4FB;backdrop-filter:blur(6px)}
-.bl-cover-foot span{display:inline-flex;align-items:center;gap:6px}
-
-/* ---------- Layout: sidebar LEFT, article RIGHT ---------- */
-.bl-layout{display:grid;grid-template-columns:300px minmax(0,760px);justify-content:center;gap:56px;padding:64px 0 24px;align-items:start}
-.bl-side{position:sticky;top:96px;display:grid;gap:20px}
-.bl-toc{background:#fff;border:1px solid var(--bl-line);border-radius:20px;padding:18px;box-shadow:var(--bl-shadow)}
-.bl-toc summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:default;
-  font:600 12px/1 var(--bl-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--bl-text);padding:2px 0 12px}
-.bl-toc summary::-webkit-details-marker{display:none}
-.bl-toc summary em{font-style:normal;font-size:11.5px;letter-spacing:0;text-transform:none;color:var(--bl-muted);font-weight:500}
-.bl-toc-bar{height:3px;border-radius:9px;background:var(--bl-line-soft);overflow:hidden;margin-bottom:12px}
-.bl-toc-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bl-blue),var(--bl-sky));transition:width .2s linear}
-.bl-toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;counter-reset:toc}
-.bl-toc a{position:relative;display:block;padding:9px 12px 9px 14px;border-radius:10px;font-size:14px;line-height:1.4;color:var(--bl-body);text-decoration:none;transition:background .2s,color .2s}
-.bl-toc a::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--bl-blue);transform:scaleY(0);transition:transform .3s var(--bl-ease)}
-.bl-toc a:hover{background:var(--bl-bg-soft);color:var(--bl-text)}
-.bl-toc a.is-active{background:var(--bl-tint);color:var(--bl-blue);font-weight:600}
-.bl-toc a.is-active::before{transform:scaleY(1)}
-
-.bl-sidecta{position:relative;overflow:hidden;border-radius:20px;padding:24px 22px;color:#CBD5E1;
-  background:linear-gradient(150deg,var(--bl-deep) 0%,var(--bl-deep-2) 60%,#163A6B 100%);box-shadow:var(--bl-shadow-lg)}
-.bl-sidecta::after{content:"";position:absolute;width:220px;height:220px;right:-80px;top:-90px;border-radius:50%;
-  background:radial-gradient(circle,rgba(56,189,248,.35),transparent 65%);animation:bl-glow 6s ease-in-out infinite}
-@keyframes bl-glow{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.15)}}
-.bl-sidecta>*{position:relative;z-index:1}
-.bl-sidecta .bl-pill{background:rgba(56,189,248,.14);color:#BAE6FD;border-color:rgba(56,189,248,.25)}
-.bl-sidecta h3{font:700 21px/1.25 var(--bl-display);color:#fff;margin:14px 0 8px;letter-spacing:-.01em}
-.bl-sidecta p{font-size:14px;line-height:1.6;margin:0 0 18px}
-.bl-sidecta .bl-btn{width:100%}
-.bl-sidecta .bl-btn+.bl-btn{margin-top:10px}
-
-/* Buttons */
-.bl-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 20px;border-radius:12px;border:1px solid transparent;
-  font:600 14.5px/1.2 var(--bl-sans);text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .22s ease,box-shadow .22s ease,background .22s ease,border-color .22s}
-.bl-page a.bl-btn{color:inherit}
-.bl-btn-primary,.bl-page a.bl-btn-primary{background:linear-gradient(135deg,var(--bl-blue),var(--bl-blue-dark));color:#fff;box-shadow:0 6px 16px -4px rgba(29,78,216,.45),inset 0 1px 0 rgba(255,255,255,.15)}
-.bl-btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 24px -6px rgba(29,78,216,.55)}
-.bl-btn-wa,.bl-page a.bl-btn-wa{background:var(--bl-green);color:#fff}
-.bl-btn-wa:hover{background:#059669;transform:translateY(-2px)}
-.bl-btn-ghost,.bl-page a.bl-btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.18)}
-.bl-btn-ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
-.bl-btn-light,.bl-page a.bl-btn-light{background:#fff;color:var(--bl-text);border-color:var(--bl-line)}
-.bl-btn-light:hover{border-color:#94A3B8;transform:translateY(-2px)}
-
-/* ---------- Article typography ---------- */
-.bl-article{font-size:17.5px;line-height:1.8;color:var(--bl-body)}
-.bl-article>p:first-child{font-size:19px;color:#334155}
-.bl-article p{margin:0 0 20px}
-.bl-article strong{color:var(--bl-text);font-weight:600}
-.bl-article h2{font:700 30px/1.25 var(--bl-display);letter-spacing:-.02em;color:var(--bl-ink);margin:56px 0 18px;scroll-margin-top:96px}
-.bl-article h2 .bl-num{display:inline-grid;place-items:center;width:38px;height:38px;margin-right:12px;vertical-align:4px;border-radius:12px;
-  background:var(--bl-tint);color:var(--bl-blue);font-size:17px}
-.bl-article h3{font:600 20px/1.35 var(--bl-display);color:var(--bl-text);margin:36px 0 14px}
-.bl-article ul,.bl-article ol{margin:0 0 22px;padding-left:22px}
-.bl-article li{margin:6px 0}
-
-/* Step cards */
-.bl-steps{display:grid;gap:14px;margin:26px 0 30px;padding:0;list-style:none}
-.bl-step{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;padding:18px 20px;background:#fff;border:1px solid var(--bl-line);border-radius:18px;box-shadow:var(--bl-shadow);
-  transition:transform .3s var(--bl-ease),box-shadow .3s,border-color .3s}
-.bl-step:hover{transform:translateY(-3px);box-shadow:var(--bl-shadow-md);border-color:#C7D7F5}
-.bl-step b.n{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--bl-blue),var(--bl-blue-dark));color:#fff;font:700 17px/1 var(--bl-display)}
-.bl-step strong{display:block;font-size:16.5px;line-height:1.45;margin-bottom:4px}
-.bl-step span{display:block;font-size:15px;line-height:1.6}
-
-/* Checklist */
-.bl-check{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:12px}
-.bl-check li{position:relative;padding:14px 16px 14px 50px;margin:0;background:#fff;border:1px solid var(--bl-line);border-radius:14px;font-size:15.5px;line-height:1.6}
-.bl-check li::before{content:"";position:absolute;left:16px;top:16px;width:22px;height:22px;border-radius:50%;background:var(--bl-green-bg);border:1.5px solid var(--bl-green);
-  transform:scale(.4);opacity:0;transition:transform .5s var(--bl-ease),opacity .3s}
-.bl-check li::after{content:"";position:absolute;left:23px;top:21px;width:7px;height:11px;border:solid var(--bl-green-ink);border-width:0 2.4px 2.4px 0;transform:rotate(45deg) scale(0);transition:transform .35s var(--bl-ease) .2s}
-.bl-check.is-in li::before{transform:scale(1);opacity:1}
-.bl-check.is-in li::after{transform:rotate(45deg) scale(1)}
-.bl-check.is-in li:nth-child(2)::before,.bl-check.is-in li:nth-child(2)::after{transition-delay:.15s,.35s}
-.bl-check.is-in li:nth-child(3)::before,.bl-check.is-in li:nth-child(3)::after{transition-delay:.3s,.5s}
-.bl-check.is-in li:nth-child(4)::before,.bl-check.is-in li:nth-child(4)::after{transition-delay:.45s,.65s}
-.bl-check.is-in li:nth-child(5)::before,.bl-check.is-in li:nth-child(5)::after{transition-delay:.6s,.8s}
-
-/* Callouts */
-.bl-callout{position:relative;border-radius:16px;padding:20px 22px 20px 24px;margin:28px 0 30px;font-size:15.5px;line-height:1.7;overflow:hidden}
-.bl-callout::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;transform-origin:top;transform:scaleY(0);transition:transform .8s var(--bl-ease) .1s}
-.bl-callout.is-in::before{transform:scaleY(1)}
-.bl-callout h4{display:flex;align-items:center;gap:8px;font:600 16px/1.3 var(--bl-display);margin:0 0 8px}
-.bl-callout p{margin:0}
-.bl-callout p+p{margin-top:10px}
-.bl-callout--key{background:var(--bl-tint);border:1px solid #D2E3FC}
-.bl-callout--key::before{background:var(--bl-blue)}
-.bl-callout--key h4{color:var(--bl-blue)}
-.bl-callout--warn{background:var(--bl-amber-bg);border:1px solid #FDE7B0}
-.bl-callout--warn::before{background:var(--bl-amber-line)}
-.bl-callout--warn h4{color:var(--bl-amber)}
-
-/* Table */
-.bl-tablewrap{overflow-x:auto;margin:16px 0 30px;border:1px solid var(--bl-line);border-radius:16px;background:#fff;box-shadow:var(--bl-shadow)}
-.bl-article table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.55;min-width:560px}
-.bl-article th{background:var(--bl-bg-soft);text-align:left;font:600 12px/1.3 var(--bl-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--bl-muted);padding:14px 16px;border-bottom:1px solid var(--bl-line)}
-.bl-article td{padding:14px 16px;border-bottom:1px solid var(--bl-line-soft);vertical-align:top}
-.bl-article tr:last-child td{border-bottom:0}
-.bl-article tbody tr{transition:background .2s}
-.bl-article tbody tr:hover{background:#FAFCFF}
-.bl-article td:first-child{font-weight:600;color:var(--bl-text);white-space:nowrap}
-.bl-due{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--bl-tint);color:var(--bl-blue);font-weight:600;font-size:13px;white-space:nowrap}
-.bl-note{font-size:14px;color:var(--bl-muted)}
-
-/* Quote */
-.bl-quote{position:relative;margin:36px 0;padding:6px 0 6px 28px;font:500 22px/1.5 var(--bl-display);color:var(--bl-text);letter-spacing:-.01em}
-.bl-quote::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:linear-gradient(180deg,var(--bl-blue),var(--bl-sky))}
-.bl-quote cite{display:block;margin-top:10px;font:500 14px/1.4 var(--bl-sans);font-style:normal;color:var(--bl-muted)}
-
-/* Inline CTA */
-.bl-inline-cta{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:24px;margin:36px 0;background:#fff;border:1px solid var(--bl-line);border-radius:20px;box-shadow:var(--bl-shadow-md);position:relative;overflow:hidden}
-.bl-inline-cta::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
-  background:linear-gradient(120deg,transparent 30%,rgba(29,78,216,.55),transparent 70%);background-size:250% 100%;animation:bl-border 5s linear infinite;
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-@keyframes bl-border{to{background-position:-250% 0}}
-.bl-inline-cta .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--bl-tint);color:var(--bl-blue)}
-.bl-inline-cta h4{font:600 19px/1.35 var(--bl-display);color:var(--bl-text);margin:2px 0 6px}
-.bl-inline-cta p{font-size:15px;margin:0 0 16px}
-.bl-inline-cta .row{display:flex;flex-wrap:wrap;gap:10px}
-
-/* Share + author */
-.bl-share{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin:48px 0 24px;padding:18px 0;border-top:1px solid var(--bl-line);border-bottom:1px solid var(--bl-line);font-size:14px}
-.bl-share-btns{display:flex;align-items:center;gap:8px}
-.bl-share-btns strong{margin-right:6px;color:var(--bl-text)}
-.bl-icon-btn{width:40px;height:40px;display:inline-grid;place-items:center;border-radius:12px;border:1px solid var(--bl-line);background:#fff;color:var(--bl-text);cursor:pointer;text-decoration:none;transition:transform .2s,border-color .2s,color .2s}
-.bl-icon-btn:hover{transform:translateY(-2px);border-color:var(--bl-blue);color:var(--bl-blue)}
-.bl-copied{font-size:13px;color:var(--bl-green-ink);font-weight:600;opacity:0;transition:opacity .3s}
-.bl-copied.show{opacity:1}
-.bl-bio{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:22px;background:#fff;border:1px solid var(--bl-line);border-radius:20px;box-shadow:var(--bl-shadow)}
-.bl-bio .bl-avatar{width:64px;height:64px;font-size:20px}
-.bl-bio h4{font:600 17px/1.3 var(--bl-display);color:var(--bl-text);margin:2px 0 2px}
-.bl-bio small{display:block;color:var(--bl-muted);font-size:13px;margin-bottom:8px}
-.bl-bio p{margin:0;font-size:15px;line-height:1.65}
-
-/* ---------- FAQ ---------- */
-.bl-section{padding:72px 0 0}
-.bl-section-head{text-align:center;max-width:680px;margin:0 auto 32px}
-.bl-section-head h2{font:700 clamp(28px,3.2vw,36px)/1.2 var(--bl-display);letter-spacing:-.02em;color:var(--bl-ink);margin:14px 0 10px}
-.bl-section-head p{margin:0}
-.bl-faq{max-width:860px;margin:0 auto;display:grid;gap:12px}
-.bl-faq details{background:#fff;border:1px solid var(--bl-line);border-radius:16px;box-shadow:var(--bl-shadow);transition:border-color .2s,box-shadow .2s}
-.bl-faq details[open]{border-color:#C7D7F5;box-shadow:var(--bl-shadow-md)}
-.bl-faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;cursor:pointer;font:600 16.5px/1.4 var(--bl-display);color:var(--bl-text)}
-.bl-faq summary::-webkit-details-marker{display:none}
-.bl-faq summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;background:var(--bl-tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D4ED8' stroke-width='2.5' stroke-linecap='round'%3E%3Cline x1='12' y1='6' x2='12' y2='18'/%3E%3Cline x1='6' y1='12' x2='18' y2='12'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .35s var(--bl-ease)}
-.bl-faq details[open] summary::after{transform:rotate(135deg)}
-.bl-faq .ans{padding:0 22px 20px;font-size:15.5px;line-height:1.7;overflow:hidden}
-.bl-faq .ans p{margin:0}
-
-/* ---------- Related ---------- */
-.bl-rel-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px}
-.bl-rel-head h2{font:700 30px/1.2 var(--bl-display);letter-spacing:-.02em;color:var(--bl-ink);margin:12px 0 0}
-.bl-rel-head a{font-weight:600;text-decoration:none;font-size:15px}
-.bl-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.bl-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--bl-line);border-radius:22px;overflow:hidden;box-shadow:var(--bl-shadow);text-decoration:none;color:inherit;
-  transition:transform .35s var(--bl-ease),box-shadow .35s,border-color .35s}
-.bl-page a.bl-card{color:inherit}
-.bl-card:hover{transform:translateY(-6px);box-shadow:var(--bl-shadow-lg);border-color:#C7D7F5}
-.bl-card-art{position:relative;height:170px;overflow:hidden;display:grid;place-items:center}
-.bl-card-art svg{width:84px;height:84px;transition:transform .5s var(--bl-ease)}
-.bl-card:hover .bl-card-art svg{transform:scale(1.1) rotate(-4deg)}
-.bl-card-art.a{background:linear-gradient(135deg,#E0EDFF,#F0F7FF)}
-.bl-card-art.b{background:linear-gradient(135deg,#DCFCE7,#F0FDF4)}
-.bl-card-art.c{background:linear-gradient(135deg,#FEF3C7,#FFFBEB)}
-.bl-card-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
-.bl-card .bl-pill{align-self:flex-start}
-.bl-card h3{font:600 18px/1.4 var(--bl-display);color:var(--bl-text);margin:0}
-.bl-card p{margin:0;font-size:14.5px;line-height:1.6}
-.bl-card .more{margin-top:auto;padding-top:8px;font-size:14px;font-weight:600;color:var(--bl-blue)}
-.bl-card .more span{display:inline-block;transition:transform .25s}
-.bl-card:hover .more span{transform:translateX(4px)}
-
-/* ---------- Final CTA band ---------- */
-.bl-band{position:relative;overflow:hidden;margin:80px 0 80px;border-radius:28px;padding:64px 40px;text-align:center;color:#CBD5E1;
-  background:linear-gradient(135deg,var(--bl-deep) 0%,var(--bl-deep-2) 100%)}
-.bl-band::before,.bl-band::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
-.bl-band::before{width:420px;height:420px;left:-120px;top:-180px;background:radial-gradient(circle,rgba(29,78,216,.55),transparent 65%);animation:bl-drift 10s ease-in-out infinite}
-.bl-band::after{width:380px;height:380px;right:-120px;bottom:-200px;background:radial-gradient(circle,rgba(56,189,248,.35),transparent 65%);animation:bl-drift 12s ease-in-out infinite reverse}
-@keyframes bl-drift{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,30px)}}
-.bl-band>*{position:relative;z-index:1}
-.bl-band .bl-pill{background:rgba(56,189,248,.14);color:#BAE6FD;border-color:rgba(56,189,248,.25)}
-.bl-band h2{font:700 clamp(28px,3.4vw,40px)/1.2 var(--bl-display);letter-spacing:-.02em;color:#fff;margin:18px auto 14px;max-width:720px}
-.bl-band p{max-width:620px;margin:0 auto 28px;font-size:16.5px}
-.bl-band .row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-
-/* ---------- Scroll reveal ---------- */
-.bl-js [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--bl-ease),transform .8s var(--bl-ease)}
-.bl-js [data-reveal="left"]{transform:translateX(-26px)}
-.bl-js [data-reveal="zoom"]{transform:scale(.96) translateY(18px)}
-.bl-js [data-reveal].is-in{opacity:1;transform:none}
-
-/* Hero entrance */
-.bl-js .bl-enter>*{opacity:0;transform:translateY(18px);animation:bl-up .9s var(--bl-ease) forwards}
-.bl-js .bl-enter>*:nth-child(2){animation-delay:.08s}
-.bl-js .bl-enter>*:nth-child(3){animation-delay:.16s}
-.bl-js .bl-enter>*:nth-child(4){animation-delay:.24s}
-@keyframes bl-up{to{opacity:1;transform:none}}
-
-/* ---------- Responsive ---------- */
-@media (max-width:1100px){
-  .bl-layout{grid-template-columns:260px minmax(0,1fr);gap:36px}
-  .bl-cover-inner{padding:40px 36px 70px}
-  .bl-cover h2 b{font-size:32px}
-}
-@media (max-width:900px){
-  .bl-layout{grid-template-columns:minmax(0,1fr);gap:0;padding-top:28px}
-  .bl-side{position:static;display:contents}
-  .bl-toc{order:-1;margin-bottom:12px}
-  .bl-toc summary{cursor:pointer;padding-bottom:0}
-  .bl-toc summary::after{content:"";width:10px;height:10px;border:solid var(--bl-muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .3s}
-  .bl-toc[open] summary::after{transform:rotate(225deg);margin-top:4px}
-  .bl-toc[open] summary{padding-bottom:12px}
-  .bl-toc summary em{display:none}
-  .bl-sidecta{order:2;margin-top:28px}
-  .bl-article{order:1}
-  .bl-cover-inner{grid-template-columns:1fr;padding:32px 24px 72px}
-  .bl-cover-right{height:280px}
-  .bl-cards{grid-template-columns:minmax(0,1fr)}
-}
-@media (max-width:600px){
-  .bl-wrap{padding:0 16px}
-  .bl-crumbs{margin-bottom:24px}
-  .bl-sub{font-size:16.5px}
-  .bl-meta{justify-content:flex-start;text-align:left}
-  .bl-head{text-align:left}
-  .bl-cover{border-radius:20px;margin-top:32px}
-  .bl-cover h2 b{font-size:28px}
-  .bl-cover-right{height:250px}
-  .bl-chart{width:180px;left:0}
-  .bl-checks{width:180px}
-  .bl-doc{width:96px}
-  .bl-cover-foot{flex-direction:column;gap:4px;padding:12px 16px}
-  .bl-cover-inner{padding-bottom:88px}
-  .bl-article{font-size:16.5px}
-  .bl-article h2{font-size:24px;margin-top:44px}
-  .bl-article h2 .bl-num{width:32px;height:32px;font-size:15px;margin-right:8px}
-  .bl-inline-cta{grid-template-columns:1fr}
-  .bl-quote{font-size:19px}
-  .bl-band{padding:48px 22px;border-radius:22px;margin:56px 0}
-  .bl-rel-head{flex-direction:column;align-items:flex-start}
-}
-
-/* Respect "reduce motion" settings */
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .bl-js [data-reveal],.bl-js .bl-enter>*{opacity:1!important;transform:none!important}
-  .bl-bar i{width:100%!important}.bl-chart path.l{stroke-dashoffset:0!important}
-  .bl-checks div{opacity:1!important;transform:none!important}
-  .bl-check li::before{opacity:1!important;transform:none!important}.bl-check li::after{transform:rotate(45deg)!important}
-}
-</style>
-<style>/* ==========================================================================
-   Finasheet blog listing page (/blog/)
-   Loads after /assets/blog.css and reuses its colours, buttons and pills.
-   ========================================================================== */
-.bl-list-hero{padding-bottom:56px}
-.bl-list-hero .bl-head h1{font-size:clamp(34px,4.8vw,56px)}
-
-/* Search */
-.bl-search{position:relative;max-width:560px;margin:30px auto 0}
-.bl-search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--bl-muted);pointer-events:none}
-.bl-search input{width:100%;height:56px;padding:0 120px 0 50px;border:1px solid var(--bl-line);border-radius:16px;background:#fff;
-  font:400 16px/1 var(--bl-sans);color:var(--bl-text);box-shadow:var(--bl-shadow-md);outline:none;transition:border-color .2s,box-shadow .2s}
-.bl-search input:focus{border-color:var(--bl-blue);box-shadow:0 0 0 4px rgba(29,78,216,.12),var(--bl-shadow-md)}
-.bl-search kbd{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:500 12px/1 var(--bl-sans);color:var(--bl-muted);
-  padding:6px 8px;border:1px solid var(--bl-line);border-radius:8px;background:var(--bl-bg-soft)}
-
-/* Hero stats */
-.bl-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin:26px 0 0;padding:0;list-style:none;font-size:14px;color:var(--bl-muted)}
-.bl-stats li{display:inline-flex;align-items:center;gap:8px}
-.bl-stats b{color:var(--bl-text);font-weight:600}
-.bl-stats svg{color:var(--bl-blue)}
-
-/* Category chips */
-.bl-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 40px}
-.bl-chip{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--bl-line);background:#fff;
-  font:500 14.5px/1 var(--bl-sans);color:var(--bl-text);cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .2s,box-shadow .25s}
-.bl-chip:hover{border-color:#94A3B8;transform:translateY(-1px)}
-.bl-chip span{min-width:22px;height:22px;padding:0 6px;display:inline-grid;place-items:center;border-radius:999px;background:var(--bl-bg-soft);color:var(--bl-muted);font-size:12px;font-weight:600;transition:inherit}
-.bl-chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--bl-blue),var(--bl-blue-dark));color:#fff;border-color:transparent;box-shadow:0 6px 16px -4px rgba(29,78,216,.45)}
-.bl-chip[aria-pressed="true"] span{background:rgba(255,255,255,.2);color:#fff}
-
-/* Section heads */
-.bl-list-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 22px}
-.bl-list-head h2{font:700 28px/1.2 var(--bl-display);letter-spacing:-.02em;color:var(--bl-ink);margin:10px 0 0}
-.bl-list-head p{margin:0;font-size:14px;color:var(--bl-muted)}
-
-/* Featured article */
-.bl-featured{display:grid;grid-template-columns:1.1fr 1fr;background:#fff;border:1px solid var(--bl-line);border-radius:28px;overflow:hidden;
-  box-shadow:var(--bl-shadow-md);text-decoration:none;color:inherit;transition:transform .4s var(--bl-ease),box-shadow .4s,border-color .4s}
-.bl-page a.bl-featured{color:inherit}
-.bl-featured:hover{transform:translateY(-6px);box-shadow:var(--bl-shadow-lg);border-color:#C7D7F5}
-.bl-feat-art{position:relative;min-height:380px;overflow:hidden;background:linear-gradient(135deg,#F0F7FF 0%,#DCEBFF 55%,#EEF6FF 100%)}
-.bl-feat-art::before{content:"";position:absolute;inset:0;opacity:.6;
-  background-image:linear-gradient(rgba(29,78,216,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(29,78,216,.06) 1px,transparent 1px);background-size:36px 36px}
-.bl-feat-art .bl-form{position:absolute;left:10%;top:16%;width:62%;max-width:320px;transition:transform .6s var(--bl-ease)}
-.bl-featured:hover .bl-feat-art .bl-form{transform:translateY(-6px) rotate(-1deg)}
-.bl-feat-art .bl-calc{position:absolute;left:auto;right:10%;top:14%;z-index:2}
-.bl-feat-art .bl-checks{position:absolute;right:7%;bottom:10%;width:200px}
-.bl-feat-art .bl-checks div{opacity:1;transform:none}
-.bl-feat-tag{position:absolute;left:20px;bottom:20px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;
-  background:var(--bl-deep);color:#fff;font:600 12px/1 var(--bl-sans);letter-spacing:.06em;text-transform:uppercase}
-.bl-feat-tag::before{content:"★";color:#FBBF24}
-.bl-feat-body{padding:44px 44px 40px;display:flex;flex-direction:column;gap:16px;justify-content:center}
-.bl-feat-body h3{font:700 clamp(24px,2.4vw,32px)/1.2 var(--bl-display);letter-spacing:-.02em;color:var(--bl-ink);margin:0}
-.bl-feat-body p{margin:0;font-size:16.5px;line-height:1.7}
-.bl-feat-body .bl-pill{align-self:flex-start}
-.bl-post-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:13.5px;color:var(--bl-muted)}
-.bl-post-meta span{display:inline-flex;align-items:center;gap:6px}
-.bl-readmore{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font:600 15px/1 var(--bl-sans);color:var(--bl-blue)}
-.bl-readmore i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--bl-tint);font-style:normal;transition:transform .3s var(--bl-ease),background .3s,color .3s}
-.bl-featured:hover .bl-readmore i,.bl-card:hover .bl-readmore i{transform:translateX(4px);background:var(--bl-blue);color:#fff}
-
-/* Post grid */
-.bl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.bl-grid .bl-card[hidden]{display:none}
-.bl-card .bl-post-meta{margin-top:auto;padding-top:6px}
-.bl-card .bl-readmore{margin-top:4px;font-size:14px}
-.bl-card .bl-readmore i{width:26px;height:26px}
-.bl-card-art.d{background:linear-gradient(135deg,#EDE9FE,#F5F3FF)}
-
-/* "More coming" card */
-.bl-soon{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:30px 28px;border-radius:22px;border:1.5px dashed #C7D7F5;
-  background:linear-gradient(160deg,#fff 0%,var(--bl-tint) 100%);min-height:100%}
-.bl-soon h3{font:600 19px/1.35 var(--bl-display);color:var(--bl-text);margin:0}
-.bl-soon p{margin:0;font-size:14.5px;line-height:1.65}
-.bl-soon ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px;color:var(--bl-text)}
-.bl-soon li{display:flex;align-items:center;gap:8px}
-.bl-soon li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--bl-blue);opacity:.35;animation:bl-blink 2.4s ease-in-out infinite}
-.bl-soon li:nth-child(2)::before{animation-delay:.4s}.bl-soon li:nth-child(3)::before{animation-delay:.8s}.bl-soon li:nth-child(4)::before{animation-delay:1.2s}
-@keyframes bl-blink{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
-.bl-soon .bl-btn{align-self:flex-start;margin-top:4px}
-
-/* Empty state */
-.bl-empty{display:none;text-align:center;padding:48px 20px;border:1px dashed var(--bl-line);border-radius:22px;background:#fff}
-.bl-empty.show{display:block;animation:bl-up .5s var(--bl-ease) both}
-.bl-empty h3{font:600 20px/1.3 var(--bl-display);color:var(--bl-text);margin:12px 0 6px}
-.bl-empty p{margin:0 0 18px}
-.bl-empty .ic{width:56px;height:56px;margin:0 auto;border-radius:16px;display:grid;place-items:center;background:var(--bl-tint);color:var(--bl-blue)}
-
-/* Filter transition */
-.bl-card.bl-anim-in{animation:bl-pop .5s var(--bl-ease) both}
-@keyframes bl-pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
-
-/* Topics */
-.bl-topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.bl-topic{position:relative;display:flex;flex-direction:column;gap:10px;padding:24px 22px;background:#fff;border:1px solid var(--bl-line);border-radius:20px;
-  text-decoration:none;box-shadow:var(--bl-shadow);overflow:hidden;transition:transform .35s var(--bl-ease),box-shadow .35s,border-color .35s}
-.bl-page a.bl-topic{color:inherit}
-.bl-topic::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--bl-blue),var(--bl-sky));transform:scaleX(0);transform-origin:left;transition:transform .45s var(--bl-ease)}
-.bl-topic:hover{transform:translateY(-4px);box-shadow:var(--bl-shadow-md);border-color:#C7D7F5}
-.bl-topic:hover::after{transform:scaleX(1)}
-.bl-topic .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--bl-tint);color:var(--bl-blue);transition:transform .4s var(--bl-ease)}
-.bl-topic:hover .ic{transform:rotate(-8deg) scale(1.08)}
-.bl-topic h3{font:600 17px/1.3 var(--bl-display);color:var(--bl-text);margin:4px 0 0}
-.bl-topic p{margin:0;font-size:14px;line-height:1.6}
-
-@media (max-width:1100px){
-  .bl-topics{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .bl-feat-body{padding:32px}
-}
-@media (max-width:900px){
-  .bl-featured{grid-template-columns:minmax(0,1fr)}
-  .bl-feat-art{min-height:300px}
-  .bl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (max-width:600px){
-  .bl-list-hero .bl-head{text-align:center}
-  .bl-stats{justify-content:center}
-  .bl-search input{height:52px;padding-right:20px}
-  .bl-search kbd{display:none}
-  .bl-filters{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:0 -16px 32px;padding:4px 16px 8px;scrollbar-width:none}
-  .bl-filters::-webkit-scrollbar{display:none}
-  .bl-chip{flex:none}
-  .bl-grid,.bl-topics{grid-template-columns:minmax(0,1fr)}
-  .bl-feat-art{min-height:270px}
-  .bl-feat-art .bl-form{left:6%;width:78%;top:64px}
-  .bl-feat-tag{top:16px;bottom:auto;left:16px}
-  .bl-feat-art .bl-checks,.bl-feat-art .bl-calc{display:none}
-  .bl-feat-body{padding:24px 22px 26px}
-  .bl-list-head{flex-direction:column;align-items:flex-start}
-}
-@media (prefers-reduced-motion:reduce){
-  .bl-card.bl-anim-in,.bl-empty.show{animation:none!important}
-}
-</style>
-<script>/* Finasheet blog article: scroll reveal, reading progress, table of contents, share, counters. */
-(function () {
-  var doc = document.documentElement;
-  doc.classList.add('bl-js');
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function ready(fn) {
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
-    else fn();
-  }
-
-  ready(function () {
-    /* 1. Scroll reveal (also triggers the cover, checklist and callout animations) */
-    var targets = document.querySelectorAll('[data-reveal], .bl-cover, .bl-check, .bl-callout');
-    if ('IntersectionObserver' in window && !reduce) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-        });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-      targets.forEach(function (el, i) {
-        if (el.hasAttribute('data-delay')) el.style.transitionDelay = el.getAttribute('data-delay') + 'ms';
-        io.observe(el);
-      });
-    } else {
-      targets.forEach(function (el) { el.classList.add('is-in'); });
-    }
-
-    /* 2. Count-up numbers in the cover card */
-    var counters = document.querySelectorAll('[data-count]');
-    function runCount(el) {
-      var end = parseFloat(el.getAttribute('data-count')), start = null, dur = 1600;
-      function fmt(n) { return 'AED ' + Math.round(n).toLocaleString('en-US'); }
-      if (reduce) { el.textContent = fmt(end); return; }
-      function step(t) {
-        if (!start) start = t;
-        var p = Math.min((t - start) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = fmt(end * eased);
-        if (p < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    }
-    var cover = document.querySelector('.bl-cover');
-    if (cover && counters.length) {
-      if ('IntersectionObserver' in window) {
-        var co = new IntersectionObserver(function (es) {
-          if (es[0].isIntersecting) { counters.forEach(runCount); co.disconnect(); }
-        }, { threshold: 0.3 });
-        co.observe(cover);
-      } else counters.forEach(runCount);
-    }
-
-    /* 3. Reading progress + active table-of-contents link */
-    var article = document.querySelector('.bl-article');
-    var bar = document.querySelector('.bl-progress');
-    var tocBar = document.querySelector('.bl-toc-bar i');
-    var tocPct = document.querySelector('.bl-toc-pct');
-    var links = Array.prototype.slice.call(document.querySelectorAll('.bl-toc a[href^="#"]'));
-    var sections = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-    var ticking = false;
-
-    function update() {
-      ticking = false;
-      if (!article) return;
-      var r = article.getBoundingClientRect();
-      var total = r.height - window.innerHeight * 0.6;
-      var p = Math.max(0, Math.min(1, (-r.top + window.innerHeight * 0.2) / (total > 0 ? total : 1)));
-      if (bar) bar.style.transform = 'scaleX(' + p + ')';
-      if (tocBar) tocBar.style.width = (p * 100).toFixed(1) + '%';
-      if (tocPct) tocPct.textContent = Math.round(p * 100) + '% read';
-
-      var current = 0;
-      sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < 220) current = i; });
-      links.forEach(function (a, i) { a.classList.toggle('is-active', i === current); });
-    }
-    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-
-    /* On mobile the table of contents is collapsible; keep it open on desktop. */
-    var toc = document.querySelector('.bl-toc');
-    var mq = window.matchMedia('(max-width: 900px)');
-    function syncToc() { if (toc) toc.open = !mq.matches; }
-    syncToc();
-    if (mq.addEventListener) mq.addEventListener('change', syncToc);
-    if (toc) {
-      toc.querySelector('summary').addEventListener('click', function (e) { if (!mq.matches) e.preventDefault(); });
-      links.forEach(function (a) { a.addEventListener('click', function () { if (mq.matches) toc.open = false; }); });
-    }
-
-    /* 4. Copy link button */
-    var copyBtn = document.querySelector('[data-copy-link]');
-    var copied = document.querySelector('.bl-copied');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', function () {
-        var url = window.location.href.split('#')[0];
-        var done = function () { if (copied) { copied.classList.add('show'); setTimeout(function () { copied.classList.remove('show'); }, 1800); } };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, done);
-        else { var t = document.createElement('textarea'); t.value = url; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (err) {} document.body.removeChild(t); done(); }
-      });
-    }
-
-    /* 5. Smooth FAQ open/close */
-    if (!reduce) {
-      document.querySelectorAll('.bl-faq details').forEach(function (d) {
-        var sum = d.querySelector('summary'), ans = d.querySelector('.ans');
-        if (!sum || !ans || !ans.animate) return;
-        sum.addEventListener('click', function (e) {
-          e.preventDefault();
-          if (d.open) {
-            var h = ans.offsetHeight;
-            ans.animate([{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 260, easing: 'ease' }).onfinish = function () { d.open = false; };
-          } else {
-            d.open = true;
-            var h2 = ans.offsetHeight;
-            ans.animate([{ height: '0px', opacity: 0 }, { height: h2 + 'px', opacity: 1 }], { duration: 320, easing: 'ease' });
-          }
-        });
-      });
-    }
-  });
-})();
-</script>
-<script>/* Finasheet blog listing: category filter + search over the article cards.
-   Each card needs data-cat="vat" (etc.) and data-search="words to match". */
-(function () {
-  function init() {
-    var cards = Array.prototype.slice.call(document.querySelectorAll('.bl-grid .bl-card[data-cat]'));
-    var chips = Array.prototype.slice.call(document.querySelectorAll('.bl-chip[data-filter]'));
-    var input = document.getElementById('bl-q');
-    var empty = document.querySelector('.bl-empty');
-    var soon = document.querySelector('.bl-soon');
-    var countEl = document.querySelector('[data-count-label]');
-    var active = 'all';
-
-    // Fill the number badge on each chip
-    chips.forEach(function (c) {
-      var f = c.getAttribute('data-filter');
-      var n = f === 'all' ? cards.length : cards.filter(function (k) { return k.getAttribute('data-cat') === f; }).length;
-      var b = c.querySelector('span'); if (b) b.textContent = n;
-    });
-
-    function apply() {
-      var q = (input && input.value || '').trim().toLowerCase();
-      var shown = 0;
-      cards.forEach(function (card) {
-        var okCat = active === 'all' || card.getAttribute('data-cat') === active;
-        var hay = (card.getAttribute('data-search') || '') + ' ' + card.textContent;
-        var okQ = !q || hay.toLowerCase().indexOf(q) !== -1;
-        var show = okCat && okQ;
-        if (show && card.hidden) {
-          card.hidden = false;
-          card.classList.remove('bl-anim-in'); void card.offsetWidth; card.classList.add('bl-anim-in');
-        } else if (!show) card.hidden = true;
-        if (show) shown++;
-      });
-      if (empty) empty.classList.toggle('show', shown === 0);
-      if (soon) soon.hidden = shown === 0;
-      if (countEl) countEl.textContent = shown + (shown === 1 ? ' article' : ' articles');
-    }
-
-    chips.forEach(function (c) {
-      c.addEventListener('click', function () {
-        active = c.getAttribute('data-filter');
-        chips.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
-        apply();
-      });
-    });
-    if (input) {
-      input.addEventListener('input', apply);
-      document.addEventListener('keydown', function (e) {
-        if (e.key === '/' && document.activeElement !== input && !/input|textarea/i.test(document.activeElement.tagName)) {
-          e.preventDefault(); input.focus();
-        }
-      });
-    }
-    var reset = document.querySelector('[data-reset]');
-    if (reset) reset.addEventListener('click', function () {
-      if (input) input.value = '';
-      active = 'all';
-      chips.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-filter') === 'all' ? 'true' : 'false'); });
-      apply();
-    });
-    apply();
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
-})();
-</script>
-<!-- Shared header/footer styles and script (goes inside <head>) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-<style>/* ==========================================================================
-   Shared site header (.sh) and footer (.sf)
-   Used on every page via _includes/site-header.html and site-footer.html.
-   All class names start with sh- / sf- so page stylesheets don't clash.
-   ========================================================================== */
-
-.sh, .sh-m-panel, .sf {
-  --sc-blue:#1D4ED8; --sc-blue-dark:#1E3A8A;
-  --sc-deep:#0B1F3A;
-  --sc-ink:#020617; --sc-text:#0F172A; --sc-muted:#64748B;
-  --sc-line:#E2E8F0; --sc-line-soft:#EEF2F6; --sc-line-dark:rgba(203,213,225,.16);
-  --sc-bg:#FFFFFF; --sc-bg-soft:#F8FAFC;
-  --sc-on-dark:#CBD5E1; --sc-on-dark-2:#94A3B8;
-  --sc-font-display:"Sora",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --sc-font-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-.sh *, .sh *::before, .sh *::after,
-.sf *, .sf *::before, .sf *::after { box-sizing:border-box }
-
-.sh-wrap, .sf-wrap { max-width:1280px; margin:0 auto; padding:0 24px; width:100% }
-
-/* ---------- Buttons ---------- */
-.sh .sh-btn {
-  display:inline-flex; align-items:center; justify-content:center; gap:8px;
-  font:600 14.5px/1.2 var(--sc-font-body); letter-spacing:0;
-  padding:11px 20px; min-height:46px; border-radius:12px; border:1px solid transparent;
-  cursor:pointer; text-decoration:none; white-space:nowrap;
-  transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease, color .22s ease;
-}
-.sh .sh-btn svg { flex:none }
-.sh .sh-btn-primary {
-  background:linear-gradient(135deg,var(--sc-blue) 0%,var(--sc-blue-dark) 100%); color:#fff;
-  box-shadow:0 6px 16px -4px rgba(29,78,216,.45), inset 0 1px 0 rgba(255,255,255,.15);
-}
-.sh .sh-btn-primary:hover { transform:translateY(-1px); box-shadow:0 10px 22px -4px rgba(29,78,216,.55); color:#fff }
-.sh .sh-btn-secondary { background:var(--sc-bg); color:var(--sc-text); border-color:var(--sc-line) }
-.sh .sh-btn-secondary:hover { border-color:#94A3B8; transform:translateY(-1px); color:var(--sc-ink) }
-
-/* ---------- Header ---------- */
-header.sh {
-  position:sticky; top:0; z-index:1000; margin:0; padding:0;
-  background:rgba(255,255,255,.92); border-bottom:1px solid var(--sc-line);
-  -webkit-backdrop-filter:saturate(180%) blur(10px); backdrop-filter:saturate(180%) blur(10px);
-  font:400 16px/1.6 var(--sc-font-body); color:var(--sc-text); box-shadow:none;
-}
-.sh .sh-row { height:72px; display:flex; align-items:center; justify-content:space-between; gap:20px }
-.sh .sh-logo { display:block; flex:none; line-height:0 }
-.sh .sh-logo img { width:150px; height:45px; max-width:none; display:block }
-
-.sh .sh-nav { display:flex; align-items:center; gap:28px; font-size:15px; font-weight:500; margin:0; padding:0; background:none }
-.sh .sh-nav > a, .sh .sh-nav summary { white-space:nowrap; color:var(--sc-text); text-decoration:none; cursor:pointer; padding:0; background:none }
-.sh .sh-nav > a:hover, .sh .sh-nav summary:hover { color:var(--sc-blue) }
-
-.sh .sh-dd { position:relative }
-.sh .sh-dd summary { list-style:none; display:inline-flex; align-items:center; gap:4px }
-.sh .sh-dd summary::-webkit-details-marker { display:none }
-.sh .sh-dd summary svg { transition:transform .2s ease }
-.sh .sh-dd[open] summary svg { transform:rotate(180deg) }
-.sh .sh-dd-panel {
-  position:absolute; top:calc(100% + 14px); left:-16px; width:320px; padding:8px;
-  background:var(--sc-bg); border:1px solid var(--sc-line); border-radius:14px;
-  box-shadow:0 18px 45px rgba(23,37,84,.15); display:grid; gap:2px; z-index:5;
-}
-.sh .sh-dd-panel a { display:block; padding:10px 12px; border-radius:10px; text-decoration:none; color:var(--sc-text); font-weight:500; line-height:1.4 }
-.sh .sh-dd-panel a:hover { background:var(--sc-bg-soft); color:var(--sc-blue) }
-.sh .sh-dd-panel small { display:block; color:var(--sc-muted); font-size:13px; font-weight:400 }
-
-.sh .sh-cta { display:flex; align-items:center; gap:10px }
-.sh .sh-menu-btn {
-  display:none; width:46px; height:46px; padding:0; margin:0;
-  border:1px solid var(--sc-line); border-radius:12px; background:var(--sc-bg);
-  align-items:center; justify-content:center; cursor:pointer; color:var(--sc-text);
-}
-
-/* Mobile menu panel */
-.sh .sh-m-panel { border-top:1px solid var(--sc-line); background:var(--sc-bg); padding:12px 0 20px; max-height:calc(100vh - 72px); overflow-y:auto }
-.sh .sh-m-panel[hidden] { display:none }
-.sh .sh-m-panel nav { display:grid }
-.sh .sh-m-panel nav a { display:block; padding:12px 4px; color:var(--sc-text); text-decoration:none; font-weight:500; border-bottom:1px solid var(--sc-line-soft) }
-.sh .sh-m-label { padding:14px 4px 4px; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--sc-muted) }
-.sh .sh-m-cta { display:grid; gap:10px; margin-top:18px }
-
-/* ---------- Footer ---------- */
-footer.sf {
-  display:block; position:relative; overflow:visible; margin:0; border:0;
-  background:var(--sc-deep); color:var(--sc-on-dark);
-  padding:64px 0 32px; font:400 14.5px/1.6 var(--sc-font-body); text-align:left;
-}
-footer.sf::before, footer.sf::after { content:none; display:none }
-.sf .sf-grid { display:grid; grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr)); gap:36px }
-.sf .sf-col { display:grid; gap:10px; align-content:start; margin:0; padding:0 }
-.sf .sf-col img { width:140px; height:42px; max-width:none; margin:0 0 16px; display:block }
-.sf .sf-col p { margin:0; color:var(--sc-on-dark); font-size:inherit; line-height:1.6 }
-.sf h3 { font:600 15px/1.3 var(--sc-font-display); color:#fff; margin:0 0 12px; letter-spacing:0; text-transform:none }
-.sf a { color:var(--sc-on-dark); text-decoration:none; padding:0; display:inline; font-size:inherit }
-.sf .sf-col > a { display:block }
-.sf a:hover { color:#fff }
-.sf .sf-muted, .sf .sf-col .sf-muted { color:var(--sc-on-dark-2); font-size:13px; line-height:1.55 }
-.sf .sf-base {
-  margin-top:48px; padding-top:24px; border-top:1px solid var(--sc-line-dark);
-  display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px;
-  font-size:13px; color:var(--sc-on-dark-2);
-}
-
-/* ---------- Responsive ---------- */
-@media (max-width:1100px) {
-  .sf .sf-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
-}
-@media (max-width:1240px) {
-  .sh .sh-nav, .sh .sh-cta .sh-btn-secondary { display:none }
-  .sh .sh-menu-btn { display:inline-flex }
-}
-@media (max-width:720px) {
-  .sh-wrap, .sf-wrap { padding:0 16px }
-  .sh .sh-cta .sh-btn-primary { display:none }
-  .sh .sh-m-cta .sh-btn-primary { display:inline-flex }
-  .sf .sf-grid { grid-template-columns:minmax(0,1fr) }
-}
-</style>
-<script>/* Shared site header: mobile menu + Services dropdown. */
-(function () {
-  function init() {
-    var mb = document.getElementById('sh-menu-btn');
-    var mp = document.getElementById('sh-m-panel');
-    var dd = document.getElementById('sh-svc-dd');
-
-    if (mb && mp) {
-      var closeM = function () {
-        mp.hidden = true;
-        mb.setAttribute('aria-expanded', 'false');
-        mb.setAttribute('aria-label', 'Open menu');
-      };
-      mb.addEventListener('click', function () {
-        if (mp.hidden) {
-          mp.hidden = false;
-          mb.setAttribute('aria-expanded', 'true');
-          mb.setAttribute('aria-label', 'Close menu');
-        } else closeM();
-      });
-      mp.addEventListener('click', function (e) { if (e.target.closest('a')) closeM(); });
-      window.addEventListener('resize', function () { if (window.innerWidth > 1240 && !mp.hidden) closeM(); });
-    }
-
-    if (dd) {
-      document.addEventListener('click', function (e) { if (dd.open && !dd.contains(e.target)) dd.open = false; });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && dd.open) { dd.open = false; dd.querySelector('summary').focus(); }
-      });
-      dd.addEventListener('click', function (e) { if (e.target.closest('a')) dd.open = false; });
-    }
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
-})();
-</script>
-
+<link rel="stylesheet" href="/assets/blog.css?v=3">
+<link rel="stylesheet" href="/assets/blog-list.css?v=2">
+<script src="/assets/blog.js?v=2" defer></script>
+<script src="/assets/blog-list.js?v=1" defer></script>
+{% include site-head.html %}
 </head>
 <body class="bl-page">
-
-<!-- ============================================================
-     SHARED SITE HEADER
-     Edit this one file to change the header on every page.
-     Styles: /assets/site-chrome.css   Script: /assets/site-chrome.js
-     ============================================================ -->
-<header class="sh" id="sh">
-  <div class="sh-wrap sh-row">
-    <a class="sh-logo" href="https://finasheet.com/" aria-label="Finasheet home"><img src="data:image/webp;base64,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" alt="Finasheet" width="150" height="45"></a>
-    <nav class="sh-nav" aria-label="Main">
-      <details class="sh-dd" id="sh-svc-dd">
-        <summary>Services <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
-        <div class="sh-dd-panel">
-          <a href="https://finasheet.com/accounting-bookkeeping-uae">Accounting &amp; bookkeeping<small>Monthly books and reports</small></a>
-          <a href="https://finasheet.com/accounting-cleanup-uae">Accounting cleanup<small>Catch up on months behind</small></a>
-          <a href="https://finasheet.com/vat-registration-uae">VAT registration<small>Eligibility, documents, TRN</small></a>
-          <a href="https://finasheet.com/vat-filing-uae">VAT return filing<small>Returns from reconciled books</small></a>
-          <a href="https://finasheet.com/corporate-tax-registration-uae">Corporate tax registration<small>Register on EmaraTax</small></a>
-          <a href="https://finasheet.com/corporate-tax-filing-uae">Corporate tax filing<small>Filing-ready books and return</small></a>
-          <a href="https://finasheet.com/annual-audit-report-uae">Audit support<small>Year-end books for your auditor</small></a>
-        </div>
-      </details>
-      <a href="https://finasheet.com/e-invoicing-uae">E-Invoicing</a>
-      <a href="https://finasheet.com/#why">Why Finasheet</a>
-      <a href="https://finasheet.com/#quote">Get a quote</a>
-      <a href="https://finasheet.com/software">Software</a>
-      <a href="https://finasheet.com/blog/">Blog</a>
-    </nav>
-    <div class="sh-cta">
-      <a class="sh-btn sh-btn-secondary" href="https://wa.me/971522015270?text=Hi%20Finasheet%2C%20I%27d%20like%20help%20with%20my%20accounting." target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg>WhatsApp</a>
-      <a class="sh-btn sh-btn-primary" href="https://finasheet.com/#book">Free Books Status Check</a>
-      <button class="sh-menu-btn" id="sh-menu-btn" type="button" aria-expanded="false" aria-controls="sh-m-panel" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
-    </div>
-  </div>
-  <div class="sh-m-panel" id="sh-m-panel" hidden>
-    <div class="sh-wrap">
-      <nav aria-label="Mobile">
-        <div class="sh-m-label">Services</div>
-        <a href="https://finasheet.com/accounting-bookkeeping-uae">Accounting &amp; bookkeeping</a>
-        <a href="https://finasheet.com/accounting-cleanup-uae">Accounting cleanup</a>
-        <a href="https://finasheet.com/vat-registration-uae">VAT registration</a>
-        <a href="https://finasheet.com/vat-filing-uae">VAT return filing</a>
-        <a href="https://finasheet.com/corporate-tax-registration-uae">Corporate tax registration</a>
-        <a href="https://finasheet.com/corporate-tax-filing-uae">Corporate tax filing</a>
-        <a href="https://finasheet.com/annual-audit-report-uae">Audit support</a>
-        <div class="sh-m-label">More</div>
-        <a href="https://finasheet.com/e-invoicing-uae">UAE e-invoicing</a>
-        <a href="https://finasheet.com/#why">Why Finasheet</a>
-        <a href="https://finasheet.com/#quote">Get a quote</a>
-        <a href="https://finasheet.com/software">Finasheet software</a>
-        <a href="https://finasheet.com/our-team">Team</a>
-        <a href="https://finasheet.com/blog/">Blog</a>
-      </nav>
-      <div class="sh-m-cta">
-        <a class="sh-btn sh-btn-primary" href="https://finasheet.com/#book">Free Books Status Check</a>
-        <a class="sh-btn sh-btn-secondary" href="https://wa.me/971522015270?text=Hi%20Finasheet%2C%20I%27d%20like%20help%20with%20my%20accounting." target="_blank" rel="noopener">WhatsApp</a>
-      </div>
-    </div>
-  </div>
-</header>
-
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5G2N637G"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+{% include site-header.html %}
 
 <main id="main">
   <!-- ============ HERO ============ -->
   <section class="bl-hero bl-list-hero">
     <div class="bl-wrap">
       <ol class="bl-crumbs" aria-label="Breadcrumb">
-        <li><a href="https://finasheet.com/">Home</a></li>
+        <li><a href="/">Home</a></li>
         <li aria-current="page">Blog</li>
       </ol>
       <header class="bl-head bl-enter">
@@ -982,44 +118,35 @@ footer.sf::before, footer.sf::after { content:none; display:none }
       <div class="bl-list-head" data-reveal>
         <div><span class="bl-pill">Featured</span><h2>Editor's pick</h2></div>
       </div>
-      <a class="bl-featured" href="https://finasheet.com/blog/uae-vat-return-filing-guide" data-reveal="zoom">
-        <div class="bl-feat-art" aria-hidden="true">
-          <div class="bl-form">
-            <div class="bl-form-top">VAT 201 · Quarter return <span>Draft</span></div>
-            <div class="bl-form-grid">
-              <div><small>Output VAT</small><b>AED 24,000</b></div>
-              <div><small>Input VAT</small><b>AED 9,800</b></div>
-            </div>
-            <div class="bl-form-net"><small>Net VAT payable</small><b>AED 14,200</b></div>
-            <div class="bl-bar"><i style="width:100%"></i></div>
-          </div>
-          <div class="bl-calc"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11"/><line x1="12" y1="11" x2="12" y2="11"/><line x1="16" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="8" y2="15"/><line x1="12" y1="15" x2="12" y2="15"/><line x1="16" y1="15" x2="16" y2="18"/><line x1="8" y1="18" x2="12" y2="18"/></svg></div>
-          <div class="bl-float bl-checks">
-            <div>Reconcile books</div>
-            <div>Calculate VAT</div>
-            <div>Submit on EmaraTax</div>
-          </div>
+      {% if featured %}
+      <a class="bl-featured" href="{{ featured.url | replace: '.html', '' }}" data-reveal="zoom">
+        {% if featured.image %}<div class="bl-feat-art bl-feat-art--img">
+          <img src="{{ featured.image }}" width="1600" height="900" alt="{{ featured.image_alt | default: featured.title | escape }}" loading="lazy">
           <span class="bl-feat-tag">Featured guide</span>
-        </div>
+        </div>{% else %}<div class="bl-feat-art bl-feat-art--icon">
+          {% case featured.category %}{% when "vat" %}<div class="bl-card-art a"><svg viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg></div>{% when "corporate-tax" %}<div class="bl-card-art b"><svg viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/><path d="M15 15.5l1.5 1.5 3-3"/></svg></div>{% when "bookkeeping" %}<div class="bl-card-art c"><svg viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>{% else %}<div class="bl-card-art d"><svg viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/><path d="M15 16l2 2 3-3"/></svg></div>{% endcase %}
+          <span class="bl-feat-tag">Featured guide</span>
+        </div>{% endif %}
         <div class="bl-feat-body">
-          <span class="bl-pill">VAT</span>
-          <h3>How to file your UAE VAT return without last-minute stress</h3>
-          <p>What to prepare before the quarter closes, how the VAT 201 return works on EmaraTax, the 28-day deadline, and the 2026 penalty rules.</p>
+          <span class="bl-pill">{{ featured.category_label | escape }}</span>
+          <h3>{{ featured.title | escape }}</h3>
+          <p>{{ featured.summary | escape }}</p>
           <div class="bl-post-meta">
             <span>By Finasheet Accounting Team</span>
-            <span><time datetime="2026-11-23">23 Nov 2026</time></span>
-            <span>7 min read</span>
+            <span><time datetime="{{ featured.post_date }}">{{ featured.post_date | date: "%-d %b %Y" }}</time></span>
+            <span>{{ featured.read_time }}</span>
           </div>
           <span class="bl-readmore">Read article <i>→</i></span>
         </div>
       </a>
+      {% endif %}
     </section>
 
     <!-- ============ ALL ARTICLES ============ -->
     <section class="bl-section" id="articles">
       <div class="bl-list-head" data-reveal>
         <div><span class="bl-pill">All articles</span><h2>Latest guides</h2></div>
-        <p data-count-label>1 article</p>
+        <p data-count-label>{{ posts | size }} {% if posts.size == 1 %}article{% else %}articles{% endif %}</p>
       </div>
 
       <div class="bl-filters" role="group" aria-label="Filter by topic" data-reveal>
@@ -1031,35 +158,19 @@ footer.sf::before, footer.sf::after { content:none; display:none }
       </div>
 
       <div class="bl-grid">
-        <!--
-          TO ADD A NEW ARTICLE: copy one <a class="bl-card"> block below, paste it at the TOP of this grid,
-          and change: href, data-cat (vat / corporate-tax / e-invoicing / bookkeeping), data-search,
-          the pill text, title, short description, date and read time.
-          Card-art colour: a = blue, b = green, c = amber, d = purple.
-        -->
-        <a class="bl-card" href="https://finasheet.com/blog/uae-vat-return-filing-guide" data-cat="vat" data-search="vat return 201 emaratax fta penalty deadline filing" data-reveal>
-          <div class="bl-card-art a"><svg viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg></div>
+        <!-- Cards are generated automatically from every article in /blog/ (see the note at the top of this file). -->
+        {% for p in posts %}
+        <a class="bl-card" href="{{ p.url | replace: '.html', '' }}" data-cat="{{ p.category }}" data-search="{{ p.search_words | escape }}" data-reveal{% unless forloop.first %} data-delay="{{ forloop.index0 | modulo: 3 | times: 80 }}"{% endunless %}>
+          {% if p.image %}<div class="bl-card-art bl-card-art--img"><img src="{{ p.image }}" width="1600" height="900" alt="" loading="lazy"></div>{% else %}{% case p.category %}{% when "vat" %}<div class="bl-card-art a"><svg viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg></div>{% when "corporate-tax" %}<div class="bl-card-art b"><svg viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/><path d="M15 15.5l1.5 1.5 3-3"/></svg></div>{% when "bookkeeping" %}<div class="bl-card-art c"><svg viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>{% else %}<div class="bl-card-art d"><svg viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/><path d="M15 16l2 2 3-3"/></svg></div>{% endcase %}{% endif %}
           <div class="bl-card-body">
-            <span class="bl-pill">VAT</span>
-            <h3>How to file your UAE VAT return without last-minute stress</h3>
-            <p>Records to prepare, how VAT 201 works, deadlines and the 2026 penalty rules.</p>
-            <div class="bl-post-meta"><span><time datetime="2026-11-23">23 Nov 2026</time></span><span>7 min read</span></div>
+            <span class="bl-pill">{{ p.category_label | escape }}</span>
+            <h3>{{ p.title | escape }}</h3>
+            <p>{{ p.summary | escape }}</p>
+            <div class="bl-post-meta"><span><time datetime="{{ p.post_date }}">{{ p.post_date | date: "%-d %b %Y" }}</time></span><span>{{ p.read_time }}</span></div>
             <span class="bl-readmore">Read article <i>→</i></span>
           </div>
         </a>
-
-        <div class="bl-soon" data-reveal data-delay="100">
-          <span class="bl-pill">Coming soon</span>
-          <h3>More UAE tax guides are on the way</h3>
-          <ul>
-            <li>Corporate tax registration on EmaraTax</li>
-            <li>UAE e-invoicing: what SMEs should prepare</li>
-            <li>Monthly bookkeeping checklist</li>
-            <li>When you need to register for VAT</li>
-          </ul>
-          <p>Have a question you'd like us to cover? Send it to us on WhatsApp.</p>
-          <a class="bl-btn bl-btn-light" href="https://wa.me/971522015270?text=Hi%20Finasheet%2C%20I%20have%20a%20question%20for%20your%20blog." target="_blank" rel="noopener">Suggest a topic</a>
-        </div>
+        {% endfor %}
       </div>
 
       <div class="bl-empty" role="status">
@@ -1078,19 +189,19 @@ footer.sf::before, footer.sf::after { content:none; display:none }
         <p>Prefer to have it done for you? These are the services our accountants handle every month for UAE businesses.</p>
       </div>
       <div class="bl-topics">
-        <a class="bl-topic" href="https://finasheet.com/vat-filing-uae" data-reveal>
+        <a class="bl-topic" href="/vat-filing-uae" data-reveal>
           <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></span>
           <h3>VAT filing</h3><p>Returns prepared from reconciled books and filed on time.</p>
         </a>
-        <a class="bl-topic" href="https://finasheet.com/corporate-tax-filing-uae" data-reveal data-delay="80">
+        <a class="bl-topic" href="/corporate-tax-filing-uae" data-reveal data-delay="80">
           <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg></span>
           <h3>Corporate tax</h3><p>Registration and filing-ready books for your return.</p>
         </a>
-        <a class="bl-topic" href="https://finasheet.com/e-invoicing-uae" data-reveal data-delay="160">
+        <a class="bl-topic" href="/e-invoicing-uae" data-reveal data-delay="160">
           <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/><path d="M15 16l2 2 3-3"/></svg></span>
           <h3>E-invoicing</h3><p>Get ready for the UAE e-invoicing rollout.</p>
         </a>
-        <a class="bl-topic" href="https://finasheet.com/accounting-bookkeeping-uae" data-reveal data-delay="240">
+        <a class="bl-topic" href="/accounting-bookkeeping-uae" data-reveal data-delay="240">
           <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
           <h3>Bookkeeping</h3><p>Monthly books and reports you can rely on.</p>
         </a>
@@ -1103,52 +214,13 @@ footer.sf::before, footer.sf::after { content:none; display:none }
       <h2>Not sure if your books are ready for VAT or corporate tax?</h2>
       <p>Book a free Books Status Check. We review your records and send you a one-page summary of where your books stand, yours to keep.</p>
       <div class="row">
-        <a class="bl-btn bl-btn-primary" href="https://finasheet.com/#book">Free Books Status Check</a>
+        <a class="bl-btn bl-btn-primary" href="/#book">Free Books Status Check</a>
         <a class="bl-btn bl-btn-ghost" href="https://wa.me/971522015270?text=Hi%20Finasheet%2C%20I%27d%20like%20help%20with%20my%20accounting." target="_blank" rel="noopener">Talk to an accountant</a>
       </div>
     </section>
   </div>
 </main>
 
-<!-- ============================================================
-     SHARED SITE FOOTER
-     Edit this one file to change the footer on every page.
-     Styles: /assets/site-chrome.css
-     ============================================================ -->
-<footer class="sf">
-  <div class="sf-wrap">
-    <div class="sf-grid">
-      <div class="sf-col">
-        <img src="data:image/webp;base64,UklGRpobAABXRUJQVlA4TI4bAAAvP8EXEP8nFkzmLx1C7/zP/wQkdJyHPv7/FFlqtd+vrHV8jp8zZ3GIC3ITFo0bErcbJO7u9iQ8xC9x95AlN25IFNcIsIK77S5w11hk93RVff+YOTNdPUv+juj/BFC/iJPEmDjqT/P+dGAclRlHUZL2J1G5cWSi/iSJhFHMSrLoZzG07BdD55GIlGYiIs6UTiQTMwsWQVWapYKYhhWCKcqVGJmFkGk9oqAsmYmF7BdD00AhhGAKKhITRXGSDezLBmVlpwOzkvMkSdMkVcSCifsFMwshtNZKKa2VUlpKpZTSA5VSSkdKCFMTfaSE0dIYY6Io0qMqpQcqqZRiEoJpeBlJFlIppZdXSilpaomSSoSRSWK0kEopKZXuVwMFLysEh6m3Yq21GRhFURRHA42JTGQiYyJjImOMiaIoMlEUxVEUGRMZY0xkTGSiyCwbaRNFkTHMzJEmFSsZJYqImFksS4O5XwyUJtYqWUZrIaIkSYiIRxRCcD8N1IkyJOVQQkullBRC8GAaaBqplEaFEdpoWp7F8kwDBTMHYuokhnatXJsynCakW935Zntxodebn5/v9Xq9hcVer7e42FtYmB+40Ov1evN7zqpovq0GxFo0OjXTydq93tzC/MCF3rAL8/O9Xm+33r4z9aY08VB5zvVOr9frLczPz88v9Hq9hYUV++7dkNTsTtfCqG6nPb1i995ib8XiwsJib6G32Ov1egtzs7PTM91aJyUhAjBPn/rzX/z6V/97Wv+qVT9dtfxpIVetOq3sn/385z//+c9+/qyJJkeGuTX3uj+cfu/WgVv6t27ZsnXoLQO3Xvmrt9Zag6QUK6ae+r+//tXdW7ZsHXXLlq2Dt2zdtnnTS6ZnWUfDrfj8by7ctHnLlq3Lb9u2dcvWC1d9aI/ubBRGL3S/v3nTfdu2bR28ZevWLf1bt27dsvmuZ8zOBBCSiNJPYtf79npDSClEdDIq++u9aaCJZPOYraji6j06SqkhmFuXovR/7NVOwlB3/80IeKrIheCydId+9EoyB1+NHcWudEdxHCmptObnoiisr6ArlnA8SSJizXrxZuy01ocu8FFqxMNIejaWCutLtMVOfKHVCJPPHAVfeuHOVM0oKq9N/3rwA5PJ7r+G89h1WhxPWilWdJwvUNHCvoMUEZEU6sVwqKDz6+e15qFe6SxKtu6cTh5IfdIXKNvh1t3qSXlRQ54PfKVLzzoDcLseTSegMkv4IAki4ljRiUu2CrD4kTJqqNeiKKtwlzRNmLj1d9jSvMdzdACd0/l+By5brK34+A4Uu5AT+oTk3TZhyfoKuCUsrZTUb4Ra3IElXwHv3NOifAjmx23Gki/FWny5XicOwLzPPfClofDvosSUl9HZsAVufZ3KD7sSdhdjtEhedS8AH8oD2PbKiaiPlTTmBAs4FwwOF+3WHYIEPXsT4EbzFvhmezqjkIKOhUP5Fr+kxFAYWOx8ZyIf+Xs4t0uJFTUbe55yzhLCX/WNR1Jb9QktVWyeedo2wAaDxX+bSBotRB9Fcu+vbkYxigX+fHQyn4VhccQD3pfncF1HqfJqdA4s4DxO3a1FnwfcLuJ40koz9Sf5YXc4F8K7e5/dzkjQsJImDnnLv+CCOX/dnu25bk2rASxJ7X8p3HAOW97b5ohC67mb4coD8DgSpZll4AvctDJpvnET7K6Gp2fptQhi8claZ1HT8FGnlS2cDBcKFl9v9uJM0kAlTT6z77fh/BAOVxxd766oh2I1dx5sAOdfRDIcYLHhxMwceTeKXQzV8rRxHVx53m97bGMi5hFEnNYjOhU2lPeb9mvWtVlOJq0GfRh2OedvmM/mojQNRZH5H18EKHCqMboCcHBvjacf/ydYv2shldHfYctzWJswjaxrsVS0YrP3gWBxajYhYh7ATJJFs3M+3CDvcDTVJFVQTRyNkA7rmrWMKwDn8NNebep7gNu1pG15QZhrWmo0EUVG6+Q42FDw/rkZSVqWpRDT8cqdfpDFj6OaUVXQ0Yrb4crzftOjk1Yl4IHLD5PZu/8Pxa6E40Z8SaCGHI21ZOZ44ly4UBZ/6ug8HsDEWop2Lb0Uts/7ew/IMxmHUopE3Iwvhi0PDq/Q5eV07jBAgfVvyejp96IYtxNILUfMdFGgRIw2OMkP9cFQ4C3ZYn3AYI7pfX5AgZ9ni4pVIE4Mi+Zi/M0g1n+v1qGKwAInL5ojzoLbhQgRLC0tnzWnw4Zy/qqJuh5O0jPh+yze3cmEjkMRM6ed+AQbBH+Zq1UGrsA5c1T7GZx7+MhLi7pmz/XOBYLFZ5J0OCEefa/3AHzxtCThLJCKSTSbcT1+5BJ8eR73PLpCQIHrD4+b7wfseEmlqlMvjYWik1GEcn77/tFQxKzWwgEet0zVY9IyjM4Vf+BjFNHUDXDlwdkXClEhWNx3XHPiZbeh8ONa+ON3DSqKoz1v8y4QLE4XI1B6dZ/DDUkjptBRQ9Jp6yaU4F/BBrD4OMmSoozOKQEO+GTLHHgVxvhNSkumwSzpwjERKsnVK2BDwbkjRSaVHMRMZt2gayOtiAOpWl5bZ1eQ4XcE+nMmSkpKgrc4Z7f8kas2btg47IYNGzZu3Lhhw8bSN2zYsHHj3Rs3btx418ZXNzIheIgLxoTYpNP1c+FCWZzXmc8itQyxWo6q2J09uHDHcqYPvd8F8Ngwy1wpwOLG59U7E9PdTqfb3xk4sezk1MTE1NTExES3OzV4YmB3YqLT6U6091hsx5xFY8cc1Rebh97vfCBYvD5NWYlBzPqqZZg4mFlovBn4EMWNR98LH8IdSFXDEq7RhokELc9MQzItz1SqjDKh6ssIQRcGyktiyqZ0Xp9NvgMbyrkb91K0HHG0rkKyJv4InFObbHbOhi0PBd4nsqhizq2L0zyJkziOojiOk/406U+TwWmSpsnyaZokSZImAyURseLKpKUlu/3w8bWpicVbvQsEi29zLHi55KoK6bn91sPfvc9kh77giwAWZ1BDVQ1rWUohlBkY9RslpZJSSaWkklJJpaRSUkmppFJSSalUFEVRrITkIVjSBWNBLCfd7+vpTPQOFKG8u2/fSNJ4JMdY690x7a54MXwAhxtnorQUkwchJiKSQ4sKyn4lWDCL5USwrDTu3oEXxDON5t+9DQSLP2WTySApxJoKRfxR2AKfV9P1J231vjwAh9RrUpZRC7OrrEBeGk3chRv2rxl6EYLB4eV7NIiJSGhBqyukW/+CtbiwPbnb4lVwAZx7cyM2hv+zItW+C/gQp2ntLNhQFmdzRP0VY3rUg/Deb32imWx+FUWAAqvyWOgycjq3vHX8sJGWlszcCXfdfHs+3+sB7wPB2ldQnlVP8GusBTyO4Tq9zYdwuGm/hIyq1lUPf2JuPZbw4/pkJ/sSXCiHmxuNuqkaM30bBWD9x1jREQjp/X1PkZxEDyu8nBB04ZjQ7Aa4Ai9MFvabuw4uECxOUTXmytVuhgMK/Iy06d0CVx4cjmaZpdVaSyyUYG361ehCxjETC2KlpBrSxFEcxVqwTMUgKSWdPy6d9fDWX7KiW6M3owjl/Y7HpY1cSmaxthLCKNlqHoR+i/dpGdMfYQMU+Byb2FRNMLPIG41Gvd4cuRULI5mllixkvTlso96oN3LJKhtC0IXj0roLHhafIE7Ss70NBIuftjpKMLGsSKTkfOMtsAC8ewaLiD+FIoDFv2KpZMUEa6UoZC4EU9mKOBY8gInHzLn1+1CqXoBgsHgpaSkqw1LITmcVCsDhpn0VK3qltQE8NrVJcMUkR5ONPVauPOSQpxxx6CErV6489PCnHHbkkUccdvhhK5/89Gc8utmoTz/lmGOe+8wjjjx05cqVhx126BFHHrJy5cqVTz5ijxWx5EGCRbLGFmOEAqclc7H5LVwo5/89lTcjYnN1JYiEaj7uXnjA4oxukyh9zAPwAdwDT6FIVIyFmJ88HeW/WrfiT6HsN9dzKcQgpeMfANaPj/WX16dWtB6xzflAKPCBbD9DFFWEo5heAQfAuXe0W4KT2fNhy4PFOylVFSMpk9fD+XIL/LvX0I++zztfZuHfEGfMy2jZ6Hx8PWDHBxepzmy39nnYUM7d1utqZrWuGiJtyM/BAh47D+5MSY7zXwQp8HPK4tHijM4pb52Run0DHEr1dscbu5PiVBQo1eJ41lLxICMXDtin89ElwPqS8vIm1w+6mKJIqMlrvQsEix8mSb2ZLXM1BeU4jvQ5fRYXCyGYMn5zEItLVszXRkuCXFdL6e3OolyL/53omacW1pdGWulBRproVf/6WLL/zzxgfbWmlrmEjCKt3gEbynu/P2eN+J+wVYikfNx98ECBb5Mkonr7Kdt9AI+lx9UniSvkr51uzN0DV45zdzy+1pz5JyyqoGRy3sbLzzyCDvzhTsCNjVTNqb/CBoLFzynJ5RsqQULT8bAAnHvBABOvuAe+PFh/nGjSyEHw8qnaZ1GgXIv30p76HShQBcGCLsJDW/7ymQPUQavuB3yFZoaRxkzWnu6cDwSHF3cm6s2zYMOxNPTdPo+tuxMTkYprf4MNUOBHjbhCFn813YO3O1+O83fMNntTt3lXDVJ0gbfYfs3vXjEVv/TcAvDjoE2e7ztxGmwo6//dmZ7Y7fD7rA8mItm8HQ6w+GvCfTKjk1AEcFg7n48Wl+bd9sfVan+GRUl4dWNGfBUWlVDC0PmwHth0+f+88tDHfW29B3z1It3IWrX5bfCBYP0H9ERHnAIbTOb0WOd934diJiISKT0TPgDw4MqIRzI5nVuOxXdk/Hw4lOtw/uRc7cnW+WoQC7oAFnDA3X/6wQve8pm/3gfAD3FtjaqgSTDJ5D2woRzumYlronejK3AtE4eYjj/gCwD+oeeoASbS87fDB/A4mirj3cZH5VNX+JK8e/Cw+cnkF7CoGOCA7b9+zwde/6UL/m8n4KtGxGK2dwNcIFicTJFpvQFLuIaCil7jj7CAwx275wO00fVr4QJYnEKyKhbvp+TzcCjXYlU8KV8Fi+rBe+D+n7/oRa/5zLV3PgT4YNOjkGglb4MN5Z17AncW8z8AVwdqzd0KB1j/y0aL+oWk/AewQS7IiUeq0TllOFz3yOlnFdaX49ydT5yoty/31RGCLloG8A5Y9/U3PvXdF9y46QHA9+VcWmckkkr8DjYQLE5vr2gnz7Q+kM5fAg/A4dXdOjERsU7oOB/C4e49SFTl6Lj5c1iUa/ERXmx9FRbjAXgAZx/24uO+euat9z6IvqxCKhaHPOh8INil/057c7XTsE4Qh4i+hALwfvth023qV1kjfoyDLw/OHV0RizOkPnan9eU4XDzdTJ+03fuxAbwDTnvWia/77J/X37XkcU29EqqPY522vwwbyuHaZnNudmbTTRyCRXouLOBwWaNRGyCTWr7iOrgAFp+gTBFzKO+2/letfiksynoO1fk7sAhzAmmtqDTAeTz48Re9751fvmr1Ftw5qSugZB8pKZqP2wQfCBYfVftNxx++gymgoIMf9B4o8APKYu5jIdLGH2ADFPiJ3K9GWoey+Gqj8SFYlGtxei3mpxbOjxdggZv+3ytf/J7fbb/tp42kOok0neyNsKGcu3fvhdmJ5ssEB3kFHPo+RJlZRmb5SUEcrp7fM2UhAjl3837Zfnd6V4739z+yNUXfQIFgKhRQAP9++Qded9IVZ8amtO5okTS1ZvJvuEAo8KV4fiKPKaDQ4me+ADyWDiQtaZmodfxOF8D7Bw5txoI5kMWbG1Nfh0W5Fv+j9ugcsdn5UCeSNMHgLXDm247/1gdndWlTowkmKek4a0PBucNqkRYhTHvv9fCAw5UNwWK5JHvENvjyYPE+3YhUIOf/Xm8fusX5chxunK5Npv/CziLsjuKESgDOA997//NWJNUhktoY8wfYUBa/pmYSgpv503d4ABbfjaSkZUzanbwYNsgvdZ5qGiofyTscmsa/gUW5dumlXBfvRQVfx0qIYS4uC7AeG0+e0iUxdYfQg5hElJjagZutDwRbHBM1Ei5NcDN6PyyAAq/leqqj/jjNal3xP0Ec1nUa+XBJNpLFb3Tn5d6iXItzSJB50Vve9e63vuH1IV/zloPaGUkewDIIsISNDS6ttWE5owcMFNPyI7DBsHqiM1kaa1lr/73PY9sTzGQ9GmiM0TEdGwRwT85qKoj3W/ae6K2BK8nhBVKKPI81hRbdhZxERZy/pqkqJjtze97gXSBYvDdvU2lKpo/dAA9YnFfPkkgNllJqfsx27wMU/vVUk0EsTuq03gqHci2+krWkTCZ2m2o080bIeqeZSVo2HK7JqLROSZxOqRfAhnK4ce+My1PmRDj0fd60kzxv9Tfr9Xqj1r4WLgS+LGLBAay7vNV6zF2uJOfXL0x0lWYllZZCK620VlorrZRWWiutlFZaK6UFERHz+E2uL4eI0s75sIFg8WkujYTMvukLwLsHDk6yVj2nob+DIoDDv+pxpEPgdZ3Gj1GgXIs3m8UsU1JrbbRJghohSMhdFssoyQ653/lA3m15BImymNuXwwEOt7Ra7e4zjz/q2GOWPfZ5p8MF8Niyj87j8iz+3sr3v8f5chzWNbMsMkLGcRxnisIyE/EgEpIvClTjqgmTTMXfhQ0Ei9+UxVHMj3kAHrD+J6YV73UPKuzxYs51ad4vraxPXASHcu3SSxSNJ0u+IFBdlEQ0VRIRcaN54BbnAzl/CxOXkzfUu+EAWLyfDD0b1tkhnQ9T+G9yS5Zm8aWJ9ovhUK7F6bUZ4v8U5Mx080OwoXB1aSai76MAPB74L1Z0si9QXYuLmi0zwrnLedy792R3nS/Ju417Rm2m8RAUKi9vojxOIjNzM1yoa0vLou4NcIDDle1ImHNhK+Twf48oz+FjefIeOJRrcTIpTbuotLxOeURkold4Oy615BjrABT4rsx09y64CsHh+fW8JOv/ndf22exKcv7W2Xos/qOQ0+2zYcckzk6CBWDdiSqhxz9grRvRB7H4RKdWksOLdeO3sCjX4jWc6nERgi4cl4kgoqEOecj6saAkPqPPY8f+cTN+D6pd4PTJVjkWv+u2n1M4lOtw3hNaxHJ8LhqXySBEkr4BOxbcPHADPGBxab25+8TX16275qqB1/Rfe82198IH8Lhzr6QU7x7cP03Ogi3HuwdWTkxI+Z8FS44P2ez8GDBlr3IOfR8T3d78go7TKI7jOEmTNMuyPP0IbAi/4+mChztngMVnktYzrPPlFDiNklQrtavKSuPlLqXEjCYMmeh9sGNA0pwCC8D755JWKtKxlkopJZhZsMj40Tvhy0OBd5MswWH9XG3qIliU6txdiyylYLmrykujieXY6NFYKtNq3wRbPebWlXCAwy1NEyvBSbMeJ0mSRMYYo/NcT94GF8DiLOYh4mWsf0/aeTcsyrX4lDJSK8EPM0xzGwZdIsogkdXmk5f6MSB6zIPwQIFfUZ7GWrAyaZqmmZH9icmjX6MIcpmmIVVO58HC4sJm3rvOleT82oWGYGamMVWGLghzbcZlyRX3DLoi66QlsJKcmNNhK6V0nLfTd8ICsHgLRVpLGplT8R7YAB72QFOLNHOfrtP5sN499PSZ/BRYlGvx4qhG42zicRH8tJ0O/X6/ehkD1bPuc75KOkqj2bmzBzj7dDJMo7PM05c6FwDWvyPppYmkYSxO7UaPvc/5cizOmpxq8cMSnQjb5/F0k5dVr30DtkpsVL158DbvAYdbJklQGTqtPWkTfIAC30wmdF0PU7iHVnYmfwKLUr3d+SSZRGOlEzovzDV1UQ4znzaowLeSellx88A7nK+S5tmJ78Gi76YmlavzpHMubACHyzstk6thduKUbvQyOF+OxZcjLSU9LM3cA9fncMuKpCxzYOstsBUSWqSHb3d+wM0NFrKc3PwERQDgvkM7mWIeAjc9arpzmXco1eGWFWmcGB4bZlIxXxDm2hr38XBMpOm5sBjo3OtIETGXkO+RTl8IVx0Wkn4EiwE3NjhJ+phHSLrJa+FCWLwzzYUckCd0vi+eZeIPwKLcAh+K2lIwjSWTiNMk1bXksjBXz2lmZjGUNFSvd2+CG+Sx6RGtKaU0j6YipZ6x0/kKsBSsZNqRb3zQ+T6PB56z0KgzsRB6KKXSzByJoIX/usqbkezLhLkQf4umVtzpXDkWF3UmuoLGlqUU9TjZ8w748jzuX6mEUFoPRRxlk7+Ew7IOl9Qn2pzI0TgSafPPsBUQaayVXJh/nYfHQItfzk5264mRSg6X1/P8hfAhHG6Yj+t13aepc+UDR6b5T2FRqrcPPS9rtIjHRCiSSsQxvQwOAS1eS0oJEw0XxfRJFBjS4+x9KMnKSGSt99iNzoVjrYWi2juc91jWupOanXZNsVJD6Ua3G70bLgQcXkhpPSJJJDm59ge6+dSd3pdT4CuqSZLGNTKiPdnIus/9pwvi/PUHN+LGVFsuI9rN6fnJH6DA0AUuO0zXa42mHIFUZBp0Emy4uD4X5Y/8DbzH8t7jGwuUTidRMgRT2umJA67xgfw1++mZidqMoVSYM45o7nUZLEr1bvv+bc00Rjyz+LjXXVzAI6iHu+KbhyVttdxst/G6a+AxYoEdJ+3emGrzCMpkOlUzt3gXrr37S/6yHR7De9xx0sGxNGYIonZ7/y/eDY+wHre97aDmXEdQpszjHi1eAufLcfhke0rS+Cop0hffCsAhsAew+f9HcgCTSDrfc7AY2QEbX2XaYhSdR1Lxa2BDsdztLwAsRrXAg+/Tiodh9aKrAYfQDtjyoaSjWERytjO/Dg6lOtwwZQSNcRrTY7ajcB7BvSuAp7IgIlZC7X4evEOJvsDScQt1wUMRMRPp/CzYQBSdCWs9RvfW432N5hCCHrkdhUd4b4EPp1qJNJppfQgWJS29VOqxMoaOwxIquuTfT5KIiCV9EDtR8hLObDSkHoGIKTFP3Ol8EEFPgEXJhb1ksj6EpFdiCdUs/E1tKThK2o++zblyLM5OpFA8RqTo1c5WpXCDONL0YbdUlnW/j1NVE6MQRR1eBRvoIPiyvL+na3iYF3tbEe93HiAUSZOswpIr1S7d98zMkKBx1vQ8WOsqaXfgTSSIiIzmo+EKV+4O/CEyJuPRmGl+oy3ciIW7egimqeuw05W7hNWdeAhBh/sl6yq5A5clsWApnobyvzK1T6THSkuRnorKntUVRESslFKfsSj76gOnTCKpBBnRR1HibUMQJ4dvQtkPPb3TpiFZfxNVdW+cTo2Q9KXVq9euWbN29DWrz39MvVOP5DhFUoj2cX+7cvXa4GtWn//+TlP1CS1Viw7/xuVXrl6zdvg1q6/815d2pyiJqUSpEtn83ZrVa4dfvfo3NGyePePbV6xZO/rqK/76NDGZD0NJ9xOXr16zNvSa1Zd/42nRnnVDu3xmqq6gIQWVL2h8mcpnGp6p8sylMe8KiARXgyXT0EIyl8AsmUJyCTwcCVESCxqVBVeChegD" alt="Finasheet" width="140" height="42">
-        <p>Accounting, VAT and corporate tax services for UAE businesses, with our own accounting software.</p>
-        <p class="sf-muted">Statutory audits are signed by licensed audit firms; we prepare records and coordinate. Tax work is based on the records clients provide.</p>
-      </div>
-      <nav class="sf-col" aria-label="Services"><h3>Services</h3>
-        <a href="https://finasheet.com/accounting-bookkeeping-uae">Accounting &amp; bookkeeping</a>
-        <a href="https://finasheet.com/accounting-cleanup-uae">Accounting cleanup</a>
-        <a href="https://finasheet.com/vat-registration-uae">VAT registration</a>
-        <a href="https://finasheet.com/vat-filing-uae">VAT filing</a>
-        <a href="https://finasheet.com/corporate-tax-registration-uae">Corporate tax registration</a>
-        <a href="https://finasheet.com/corporate-tax-filing-uae">Corporate tax filing</a>
-        <a href="https://finasheet.com/annual-audit-report-uae">Audit support</a>
-      </nav>
-      <nav class="sf-col" aria-label="Company"><h3>Company</h3>
-        <a href="https://finasheet.com/software">Finasheet software</a>
-        <a href="https://finasheet.com/pricing">Software pricing</a>
-        <a href="https://finasheet.com/our-team">Team</a>
-        <a href="https://finasheet.com/blog/">Blog</a>
-        <a href="https://finasheet.com/privacy-policy">Privacy policy</a>
-        <a href="https://finasheet.com/terms-of-service">Terms of service</a>
-      </nav>
-      <div class="sf-col"><h3>Contact</h3>
-        <a href="https://wa.me/971522015270" target="_blank" rel="noopener">WhatsApp +971 52 201 5270</a>
-        <span>support@finasheet.com</span>
-        <span class="sf-muted">Serving businesses across the UAE</span>
-      </div>
-    </div>
-    <div class="sf-base"><span>&copy; 2026 Finasheet. All rights reserved.</span><span><a href="https://finasheet.com/privacy-policy">Privacy</a> &middot; <a href="https://finasheet.com/terms-of-service">Terms</a></span></div>
-  </div>
-</footer>
-
+{% include site-footer.html %}
 </body>
 </html>
