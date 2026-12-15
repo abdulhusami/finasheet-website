@@ -32,6 +32,12 @@
 
     /* Floating WhatsApp: reuse a page's own WhatsApp message if it has an old floating button,
        hide that old one, and sit above any sticky bottom bar on mobile. */
+    /* Email: Gmail compose on desktop; phones use mailto (opens Gmail/Mail app) */
+    var mail = document.querySelector('.sf-mail');
+    if (mail && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) {
+      mail.href = 'mailto:support@finasheet.com';
+      mail.removeAttribute('target');
+    }
     var wa = document.getElementById('sf-wa');
     if (wa) {
       var old = document.querySelector('a.fab, a.wa-float');
