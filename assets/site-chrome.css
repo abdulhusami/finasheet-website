@@ -116,3 +116,30 @@ footer.sf::before, footer.sf::after { content:none; display:none }
   .sh .sh-m-cta .sh-btn-primary { display:inline-flex }
   .sf .sf-grid { grid-template-columns:minmax(0,1fr) }
 }
+
+/* ---------- Floating WhatsApp button (all pages) ---------- */
+.sf-wa { position:fixed; right:22px; bottom:var(--sf-wa-bottom,24px); z-index:950; display:flex; align-items:center; gap:10px; text-decoration:none;
+  font:600 14.5px/1 var(--sc-font-body,"Inter",system-ui,sans-serif); transition:bottom .3s ease, transform .3s ease, opacity .3s ease }
+.sf-wa__btn { position:relative; width:60px; height:60px; border-radius:50%; display:grid; place-items:center; flex:none;
+  background:#25D366; box-shadow:0 12px 28px -8px rgba(37,211,102,.65), 0 4px 12px rgba(2,6,23,.15); transition:transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s }
+.sf-wa__btn::before, .sf-wa__btn::after { content:""; position:absolute; inset:0; border-radius:50%; border:2px solid #25D366; opacity:0; animation:sf-wa-ring 2.8s ease-out infinite; pointer-events:none }
+.sf-wa__btn::after { animation-delay:1.4s }
+@keyframes sf-wa-ring { 0% { transform:scale(1); opacity:.6 } 100% { transform:scale(1.7); opacity:0 } }
+.sf-wa__label { order:-1; padding:10px 14px; border-radius:12px; background:#fff; color:#0F172A; border:1px solid #E2E8F0;
+  box-shadow:0 10px 24px -10px rgba(2,6,23,.25); white-space:nowrap; opacity:0; transform:translateX(10px); pointer-events:none; transition:opacity .3s ease, transform .3s ease }
+.sf-wa:hover .sf-wa__btn, .sf-wa:focus-visible .sf-wa__btn { transform:scale(1.08) rotate(-6deg); box-shadow:0 16px 34px -8px rgba(37,211,102,.8), 0 4px 12px rgba(2,6,23,.15) }
+.sf-wa:hover .sf-wa__label, .sf-wa:focus-visible .sf-wa__label, .sf-wa.is-hint .sf-wa__label { opacity:1; transform:none }
+.sf-wa:focus-visible { outline:none }
+.sf-wa:focus-visible .sf-wa__btn { outline:3px solid #1D4ED8; outline-offset:3px }
+.sf-wa.is-in { animation:sf-wa-in .6s cubic-bezier(.22,1,.36,1) both }
+@keyframes sf-wa-in { from { opacity:0; transform:translateY(20px) scale(.8) } to { opacity:1; transform:none } }
+@media (max-width:720px) {
+  .sf-wa { right:14px }
+  .sf-wa__btn { width:54px; height:54px }
+  .sf-wa__label { display:none }
+}
+@media (prefers-reduced-motion:reduce) {
+  .sf-wa__btn::before, .sf-wa__btn::after { animation:none }
+  .sf-wa, .sf-wa.is-in { animation:none; transition:none }
+}
+@media print { .sf-wa { display:none } }
